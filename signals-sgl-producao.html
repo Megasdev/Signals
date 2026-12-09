@@ -1,0 +1,4009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGNALS (SGL) — Central Estratégica de Produção &amp; Fornecedores | Drop 01</title>
+  <meta name="description" content="Relatório estratégico interativo de supply chain têxtil, diretório verificado de fornecedores em São Paulo, comparativos técnicos, simulador financeiro e checklist operacional para lançamento de camisetas da marca SIGNALS (SGL) a partir do Grajaú, Zona Sul de SP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sgl-bg: #F6F6F3;
+      --sgl-surface: #FFFFFF;
+      --sgl-surface-subtle: #EFEFEA;
+      --sgl-surface-dark: #0A0A0C;
+      --sgl-surface-dark-elev: #151518;
+      --sgl-ink: #0A0A0C;
+      --sgl-ink-body: #3A3A40;
+      --sgl-ink-muted: #6E6E77;
+      --sgl-border: #E2E2DC;
+      --sgl-border-strong: #C6C6BE;
+      --sgl-accent: #1D4ED8;
+      --sgl-accent-hover: #1E40AF;
+      --sgl-accent-soft: #EFF6FF;
+      --sgl-accent-border: #BFDBFE;
+      --sgl-ok: #15803D;
+      --sgl-ok-soft: #F0FDF4;
+      --sgl-ok-border: #BBF7D0;
+      --sgl-warn: #B45309;
+      --sgl-warn-soft: #FFFBEB;
+      --sgl-warn-border: #FDE68A;
+      --sgl-danger: #B91C1C;
+      --sgl-radius-sm: 6px;
+      --sgl-radius-md: 10px;
+      --sgl-radius-lg: 14px;
+      --sgl-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --sgl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sgl-shadow-sm: 0 1px 2px rgba(10, 10, 12, 0.04);
+      --sgl-shadow-md: 0 6px 18px rgba(10, 10, 12, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--sgl-bg);
+      color: var(--sgl-ink);
+      font-family: var(--sgl-font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--sgl-ink);
+      color: #FFFFFF;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--sgl-font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    /* ==========================================================================
+       STICKY NAVIGATION BAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--sgl-border);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-monogram {
+      width: 36px;
+      height: 36px;
+      background: var(--sgl-ink);
+      color: #FFFFFF;
+      border-radius: var(--sgl-radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sgl-font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+      color: var(--sgl-ink);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--sgl-ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      padding: 7px 11px;
+      border-radius: var(--sgl-radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sgl-ink-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--sgl-ink);
+      background: var(--sgl-surface-subtle);
+    }
+
+    .nav-link.active {
+      color: #FFFFFF;
+      background: var(--sgl-ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .progress-chip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--sgl-radius-sm);
+      background: var(--sgl-surface-subtle);
+      border: 1px solid var(--sgl-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sgl-ink-body);
+    }
+
+    @media (min-width: 640px) {
+      .progress-chip {
+        display: inline-flex;
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--sgl-radius-sm);
+      border: 1px solid var(--sgl-ink);
+      background: var(--sgl-ink);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: #222227;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--sgl-radius-sm);
+      border: 1px solid var(--sgl-border-strong);
+      background: var(--sgl-surface);
+      color: var(--sgl-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--sgl-ink);
+      background: var(--sgl-surface-subtle);
+    }
+
+    .btn-accent-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sgl-accent);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .btn-accent-link:hover {
+      color: var(--sgl-accent-hover);
+      text-decoration: underline;
+    }
+
+    .mobile-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 0 10px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .mobile-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+
+    .mobile-nav .nav-link {
+      padding: 6px 11px;
+      font-size: 12px;
+      background: var(--sgl-surface-subtle);
+    }
+
+    .mobile-nav .nav-link.active {
+      background: var(--sgl-ink);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & EDITORIAL SECTIONS
+       ========================================================================== */
+    main {
+      padding: 28px 0 64px 0;
+    }
+
+    .report-section {
+      scroll-margin-top: 112px;
+      margin-bottom: 44px;
+    }
+
+    @media (min-width: 960px) {
+      .report-section {
+        scroll-margin-top: 80px;
+        margin-bottom: 56px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--sgl-border-strong);
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-index {
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--sgl-accent);
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--sgl-ink);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 24px;
+      }
+    }
+
+    .section-desc {
+      margin: 4px 0 0 0;
+      font-size: 13.5px;
+      color: var(--sgl-ink-muted);
+      max-width: 680px;
+    }
+
+    /* ==========================================================================
+       1. EXECUTIVE MASTHEAD & KPIs
+       ========================================================================== */
+    .masthead-card {
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--sgl-shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .masthead-card {
+        padding: 32px 34px;
+      }
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--sgl-border);
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sgl-ink-muted);
+    }
+
+    .masthead-meta strong {
+      color: var(--sgl-ink);
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .masthead-grid {
+        grid-template-columns: 1.35fr 1fr;
+        align-items: end;
+        gap: 32px;
+      }
+    }
+
+    .masthead-h1 {
+      margin: 0 0 12px 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--sgl-ink);
+    }
+
+    @media (min-width: 640px) {
+      .masthead-h1 {
+        font-size: 34px;
+      }
+    }
+
+    .masthead-h1 span {
+      font-weight: 400;
+      color: var(--sgl-ink-muted);
+    }
+
+    .masthead-lead {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--sgl-ink-body);
+      line-height: 1.6;
+    }
+
+    .scope-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .scope-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--sgl-radius-sm);
+      background: var(--sgl-surface-subtle);
+      border: 1px solid var(--sgl-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sgl-ink-body);
+    }
+
+    .scope-tag--accent {
+      background: var(--sgl-accent-soft);
+      border-color: var(--sgl-accent-border);
+      color: var(--sgl-accent);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--sgl-bg);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-md);
+      padding: 13px 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sgl-ink-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--sgl-font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--sgl-ink);
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-value {
+        font-size: 20px;
+      }
+    }
+
+    .kpi-note {
+      font-size: 11px;
+      color: var(--sgl-ink-muted);
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       2. STRATEGIC ROUTES (GRAJAÚ -> ZONA SUL VS. POLOS)
+       ========================================================================== */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .routes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .route-card {
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .route-card--featured {
+      border-color: var(--sgl-ink);
+      box-shadow: var(--sgl-shadow-sm);
+    }
+
+    .route-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-dark {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--sgl-ink);
+      color: #FFFFFF;
+      font-family: var(--sgl-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-neutral {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--sgl-surface-subtle);
+      border: 1px solid var(--sgl-border-strong);
+      color: var(--sgl-ink-body);
+      font-family: var(--sgl-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-accent {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--sgl-accent-soft);
+      border: 1px solid var(--sgl-accent-border);
+      color: var(--sgl-accent);
+      font-family: var(--sgl-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .route-dist {
+      font-family: var(--sgl-font-mono);
+      font-size: 11.5px;
+      color: var(--sgl-ink-muted);
+      font-weight: 600;
+    }
+
+    .route-title {
+      margin: 10px 0 4px 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--sgl-ink);
+    }
+
+    .route-when {
+      margin: 0 0 14px 0;
+      font-size: 12.5px;
+      color: var(--sgl-ink-muted);
+    }
+
+    .route-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .route-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--sgl-ink-body);
+      line-height: 1.45;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--sgl-surface-subtle);
+      border: 1px solid var(--sgl-border-strong);
+      color: var(--sgl-ink);
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .route-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--sgl-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--sgl-ink-muted);
+    }
+
+    .tactical-banner {
+      background: var(--sgl-surface-dark);
+      color: #FFFFFF;
+      border-radius: var(--sgl-radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .tactical-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 28px;
+      }
+    }
+
+    .tactical-kicker {
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 4px;
+    }
+
+    .tactical-title {
+      margin: 0 0 5px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .tactical-text {
+      margin: 0;
+      font-size: 13px;
+      color: #D4D4D8;
+      max-width: 820px;
+      line-height: 1.55;
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border-radius: var(--sgl-radius-sm);
+      background: #FFFFFF;
+      color: var(--sgl-ink);
+      border: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-light:hover {
+      background: #E4E4E7;
+    }
+
+    /* ==========================================================================
+       3. INTERACTIVE SUPPLIER DIRECTORY
+       ========================================================================== */
+    .filter-panel {
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-top-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .filter-top-row {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-family: var(--sgl-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--sgl-ink-muted);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--sgl-ink-muted);
+      pointer-events: none;
+    }
+
+    .input-control, .select-control {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--sgl-radius-sm);
+      border: 1px solid var(--sgl-border-strong);
+      background: var(--sgl-bg);
+      color: var(--sgl-ink);
+      font-size: 13px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-control--search {
+      padding-left: 34px;
+    }
+
+    .input-control:focus, .select-control:focus {
+      outline: none;
+      border-color: var(--sgl-ink);
+      background: var(--sgl-surface);
+    }
+
+    .filter-pills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--sgl-border);
+    }
+
+    @media (min-width: 960px) {
+      .filter-pills-grid {
+        grid-template-columns: 1.45fr 1fr;
+      }
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 6px 11px;
+      border-radius: var(--sgl-radius-sm);
+      border: 1px solid var(--sgl-border);
+      background: var(--sgl-bg);
+      color: var(--sgl-ink-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--sgl-border-strong);
+      color: var(--sgl-ink);
+    }
+
+    .filter-pill.active {
+      background: var(--sgl-ink);
+      border-color: var(--sgl-ink);
+      color: #FFFFFF;
+    }
+
+    .filter-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--sgl-ink-muted);
+    }
+
+    .suppliers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 740px) {
+      .suppliers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1140px) {
+      .suppliers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .supplier-card {
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .supplier-card:hover {
+      border-color: var(--sgl-border-strong);
+      box-shadow: var(--sgl-shadow-md);
+    }
+
+    .supplier-card--featured {
+      border-color: var(--sgl-ink);
+    }
+
+    .card-meta-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--sgl-font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sgl-accent);
+    }
+
+    .loc-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sgl-ink-muted);
+      margin-top: 2px;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--sgl-ink);
+      color: #FFFFFF;
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .rating-pill span {
+      font-weight: 400;
+      color: #A1A1AA;
+    }
+
+    .supplier-name-wrap {
+      margin-top: 8px;
+    }
+
+    .supplier-flag {
+      display: inline-block;
+      margin-bottom: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--sgl-surface-subtle);
+      border: 1px solid var(--sgl-border-strong);
+      font-family: var(--sgl-font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--sgl-ink);
+    }
+
+    .supplier-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--sgl-ink);
+      line-height: 1.25;
+    }
+
+    /* Highlighted MOQ + Price Strip */
+    .commercial-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: var(--sgl-radius-md);
+      background: var(--sgl-bg);
+      border: 1px solid var(--sgl-border);
+    }
+
+    .comm-item-label {
+      font-family: var(--sgl-font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sgl-ink-muted);
+    }
+
+    .comm-item-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sgl-ink);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .tech-spec-box {
+      margin-top: 11px;
+      font-size: 12.5px;
+      color: var(--sgl-ink-body);
+      line-height: 1.45;
+    }
+
+    .tech-spec-box strong {
+      color: var(--sgl-ink);
+    }
+
+    .meta-list {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--sgl-border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--sgl-ink-body);
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .meta-key {
+      font-family: var(--sgl-font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--sgl-ink-muted);
+      width: 44px;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      margin-top: 11px;
+      padding: 10px 11px;
+      border-radius: var(--sgl-radius-md);
+      background: var(--sgl-surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.42;
+    }
+
+    .fb-line {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .fb-tag {
+      font-family: var(--sgl-font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .fb-tag--pro {
+      background: var(--sgl-ok-soft);
+      border: 1px solid var(--sgl-ok-border);
+      color: var(--sgl-ok);
+    }
+
+    .fb-tag--con {
+      background: var(--sgl-warn-soft);
+      border: 1px solid var(--sgl-warn-border);
+      color: var(--sgl-warn);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn-maps {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 12px;
+      border-radius: var(--sgl-radius-sm);
+      background: var(--sgl-ink);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-maps:hover {
+      background: var(--sgl-accent);
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 11px;
+      border-radius: var(--sgl-radius-sm);
+      border: 1px solid var(--sgl-border-strong);
+      background: var(--sgl-surface);
+      color: var(--sgl-ink);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-contact:hover {
+      border-color: var(--sgl-ink);
+      background: var(--sgl-surface-subtle);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--sgl-ink-muted);
+    }
+
+    /* ==========================================================================
+       4. TECHNICAL COMPARATIVE TABLES (MOBILE-FIRST + DESKTOP MATRIX)
+       ========================================================================== */
+    .comp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .table-card {
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      overflow: hidden;
+    }
+
+    .table-card-header {
+      padding: 15px 20px;
+      background: var(--sgl-surface-subtle);
+      border-bottom: 1px solid var(--sgl-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .table-card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--sgl-ink);
+    }
+
+    .table-card-verdict {
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sgl-accent);
+      background: var(--sgl-accent-soft);
+      border: 1px solid var(--sgl-accent-border);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .tech-table thead th {
+      padding: 12px 18px;
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sgl-ink-muted);
+      border-bottom: 1px solid var(--sgl-border);
+      background: #FAFAFA;
+    }
+
+    .tech-table thead th.col-rec {
+      color: var(--sgl-ink);
+      background: var(--sgl-accent-soft);
+    }
+
+    .tech-table tbody tr {
+      border-bottom: 1px solid var(--sgl-border);
+    }
+
+    .tech-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .tech-table td {
+      padding: 13px 18px;
+      color: var(--sgl-ink-body);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .tech-table td.crit-col {
+      font-weight: 700;
+      color: var(--sgl-ink);
+      width: 20%;
+    }
+
+    .tech-table td.col-rec {
+      background: rgba(239, 246, 255, 0.45);
+      color: var(--sgl-ink);
+      font-weight: 500;
+    }
+
+    /* Mobile-First Stacked Cards for Tables below 720px */
+    @media (max-width: 719px) {
+      .tech-table thead {
+        display: none;
+      }
+      .tech-table, .tech-table tbody, .tech-table tr, .tech-table td {
+        display: block;
+        width: 100%;
+      }
+      .tech-table tbody tr {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--sgl-border-strong);
+      }
+      .tech-table td {
+        padding: 6px 0;
+        border: none;
+      }
+      .tech-table td.crit-col {
+        width: 100%;
+        font-size: 13.5px;
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px dashed var(--sgl-border);
+      }
+      .tech-table td.col-rec {
+        padding: 8px 10px;
+        border-radius: var(--sgl-radius-sm);
+        margin: 4px 0;
+      }
+      .tech-table td:not(.crit-col)::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--sgl-font-mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--sgl-ink-muted);
+        margin-bottom: 2px;
+      }
+    }
+
+    /* ==========================================================================
+       5. FINANCIAL SIMULATOR — DROP 01 (SGL)
+       ========================================================================== */
+    .sim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 980px) {
+      .sim-layout {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .sim-inputs-card {
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .sim-inputs-card {
+        padding: 24px;
+      }
+    }
+
+    .sim-control {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--sgl-border);
+    }
+
+    .sim-control:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .sim-control-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .sim-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sgl-ink);
+    }
+
+    .sim-hint {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--sgl-ink-muted);
+    }
+
+    .sim-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--sgl-bg);
+      border: 1px solid var(--sgl-border-strong);
+      border-radius: var(--sgl-radius-sm);
+      padding: 0 8px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .sim-num-prefix {
+      font-family: var(--sgl-font-mono);
+      font-size: 11.5px;
+      color: var(--sgl-ink-muted);
+      font-weight: 600;
+    }
+
+    .sim-num-input {
+      width: 68px;
+      border: none;
+      background: transparent;
+      font-family: var(--sgl-font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sgl-ink);
+      text-align: right;
+    }
+
+    .sim-num-input:focus {
+      outline: none;
+    }
+
+    input[type="range"].sim-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--sgl-surface-subtle);
+      border: 1px solid var(--sgl-border);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].sim-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--sgl-ink);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+
+    input[type="range"].sim-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--sgl-ink);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+
+    .sim-results-card {
+      background: var(--sgl-surface-dark);
+      color: #FFFFFF;
+      border-radius: var(--sgl-radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 980px) {
+      .sim-results-card {
+        position: sticky;
+        top: 84px;
+        padding: 26px;
+      }
+    }
+
+    .sim-res-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #27272A;
+    }
+
+    .sim-res-kicker {
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A1A1AA;
+    }
+
+    .sim-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sim-metric-box {
+      background: var(--sgl-surface-dark-elev);
+      border: 1px solid #27272A;
+      border-radius: var(--sgl-radius-md);
+      padding: 13px 14px;
+    }
+
+    .sim-metric-box--span2 {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sim-m-label {
+      font-size: 11.5px;
+      color: #A1A1AA;
+    }
+
+    .sim-m-val {
+      font-family: var(--sgl-font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #FFFFFF;
+    }
+
+    .sim-m-val--positive {
+      color: #4ADE80;
+    }
+
+    .sim-m-val--negative {
+      color: #F87171;
+    }
+
+    .sim-m-sub {
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      color: #A1A1AA;
+      margin-top: 2px;
+    }
+
+    .breakdown-section {
+      padding-top: 4px;
+    }
+
+    .breakdown-bar {
+      height: 10px;
+      width: 100%;
+      background: #27272A;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 8px 0 10px 0;
+    }
+
+    .bd-seg-blank { background: #FFFFFF; }
+    .bd-seg-print { background: #60A5FA; }
+    .bd-seg-pack  { background: #A1A1AA; }
+    .bd-seg-log   { background: #52525B; }
+
+    .breakdown-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 11.5px;
+      color: #D4D4D8;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    .sim-breakeven-box {
+      background: #18181C;
+      border: 1px solid #2E2E34;
+      border-radius: var(--sgl-radius-md);
+      padding: 13px 14px;
+    }
+
+    .be-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .be-val {
+      font-family: var(--sgl-font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: #93C5FD;
+    }
+
+    .be-note {
+      margin: 6px 0 0 0;
+      font-size: 11.5px;
+      color: #A1A1AA;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       6. FIELD OPERATIONAL CHECKLIST
+       ========================================================================== */
+    .checklist-toolbar {
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .checklist-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .cl-progress-wrap {
+      flex: 1;
+      max-width: 540px;
+    }
+
+    .cl-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cl-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--sgl-surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cl-bar-fill {
+      height: 100%;
+      background: var(--sgl-ink);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .checklist-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .cl-phase-card {
+      background: var(--sgl-surface);
+      border: 1px solid var(--sgl-border);
+      border-radius: var(--sgl-radius-lg);
+      padding: 18px 20px;
+    }
+
+    .cl-phase-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .cl-phase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--sgl-border);
+    }
+
+    .cl-phase-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--sgl-ink);
+    }
+
+    .cl-phase-count {
+      font-family: var(--sgl-font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--sgl-surface-subtle);
+      color: var(--sgl-ink-body);
+    }
+
+    .cl-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 8px 10px;
+      border-radius: var(--sgl-radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .cl-item:hover {
+      background: var(--sgl-bg);
+      border-color: var(--sgl-border);
+    }
+
+    .cl-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--sgl-ink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cl-item-text {
+      font-size: 13px;
+      color: var(--sgl-ink-body);
+      line-height: 1.45;
+    }
+
+    .cl-item.done .cl-item-text {
+      text-decoration: line-through;
+      color: var(--sgl-ink-muted);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: var(--sgl-surface);
+      border-top: 1px solid var(--sgl-border);
+      padding: 24px 0;
+      font-size: 12px;
+      color: var(--sgl-ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* ==========================================================================
+       PRINT / PDF EXPORT RULES (@media print)
+       ========================================================================== */
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11.5px;
+      }
+      .no-print {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .report-section {
+        margin-bottom: 24px !important;
+      }
+      .masthead-card,
+      .route-card,
+      .supplier-card,
+      .table-card,
+      .sim-inputs-card,
+      .cl-phase-card {
+        box-shadow: none !important;
+        border: 1px solid #BDBDBD !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .tactical-banner,
+      .sim-results-card {
+        background: #F4F4F5 !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+        position: static !important;
+        break-inside: avoid;
+      }
+      .tactical-title, .tactical-text, .tactical-kicker,
+      .sim-m-val, .sim-m-label, .sim-res-kicker, .be-val, .be-note, .breakdown-legend {
+        color: #000000 !important;
+      }
+      .sim-metric-box, .sim-breakeven-box {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+      }
+      .suppliers-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+      .tech-table thead {
+        display: table-header-group !important;
+      }
+      .tech-table, .tech-table tbody, .tech-table tr, .tech-table td {
+        display: revert !important;
+        width: auto !important;
+      }
+      .tech-table td::before {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER FIXO & NAVEGAÇÃO FLUIDA
+       ======================================================================== -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <a href="#resumo" class="brand-lockup" aria-label="SIGNALS SGL Início">
+          <div class="brand-monogram">SGL</div>
+          <div class="brand-text">
+            <div class="brand-name">SIGNALS</div>
+            <div class="brand-sub">Supply Chain Camisetas • Base Grajaú / SP</div>
+          </div>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegação principal">
+          <a href="#resumo" class="nav-link active" data-section="resumo">1. Resumo</a>
+          <a href="#rotas" class="nav-link" data-section="rotas">2. Rota Estratégica</a>
+          <a href="#fornecedores" class="nav-link" data-section="fornecedores">3. Fornecedores</a>
+          <a href="#comparativos" class="nav-link" data-section="comparativos">4. Comparativos</a>
+          <a href="#simulador" class="nav-link" data-section="simulador">5. Simulador Drop 01</a>
+          <a href="#checklist" class="nav-link" data-section="checklist">6. Checklist</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#checklist" class="progress-chip tabular" title="Progresso do Checklist de Campo">
+            <span>Campo:</span>
+            <strong id="header-cl-progress">0/20</strong>
+          </a>
+          <button type="button" id="btn-export-pdf" class="btn-primary" onclick="window.print()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Exportar / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Navegação rápida mobile">
+        <a href="#resumo" class="nav-link active" data-section="resumo">1. Resumo</a>
+        <a href="#rotas" class="nav-link" data-section="rotas">2. Rotas</a>
+        <a href="#fornecedores" class="nav-link" data-section="fornecedores">3. Fornecedores</a>
+        <a href="#comparativos" class="nav-link" data-section="comparativos">4. Comparativos</a>
+        <a href="#simulador" class="nav-link" data-section="simulador">5. Simulador</a>
+        <a href="#checklist" class="nav-link" data-section="checklist">6. Checklist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ====================================================================
+           SEÇÃO 1: HEADER EDITORIAL & RESUMO EXECUTIVO SGL
+           ==================================================================== -->
+      <section id="resumo" class="report-section">
+        <div class="masthead-card">
+          <div class="masthead-meta">
+            <span>DOC. <strong>SGL-OPS-DROP01</strong> // RELATÓRIO EXECUTIVO DE PRODUÇÃO</span>
+            <span>BASE OPERACIONAL: <strong>GRAJAÚ, ZONA SUL — SÃO PAULO/SP</strong></span>
+          </div>
+
+          <div class="masthead-grid">
+            <div>
+              <h1 class="masthead-h1">
+                SIGNALS <span>(SGL)</span> — Central de Produção &amp; Fornecedores
+              </h1>
+              <p class="masthead-lead">
+                Arquitetura enxuta de supply chain têxtil <strong>100% dedicada a camisetas</strong> para lançar o Drop 01 da <strong>SIGNALS</strong> com capital controlado e acabamento de marca consolidada. Combina atacadistas de baixa tiragem no Brás/Bom Retiro, gráficas e estamparias de apoio na Zona Sul e logística otimizada saindo do Grajaú.
+              </p>
+              <div class="scope-tags">
+                <span class="scope-tag scope-tag--accent">Escopo Exclusivo: Camisetas 100% Algodão</span>
+                <span class="scope-tag">Fio 30.1 Penteado &amp; Heavyweight</span>
+                <span class="scope-tag">Baixo MOQ (Sem Estoque Travado)</span>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">Lote Inicial (15–20 un.)</div>
+                <div class="kpi-value" id="kpi-sim-invest">R$ 935</div>
+                <div class="kpi-note" id="kpi-sim-note">Sincronizado ao Simulador</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">MOQ Mínimo Blanks</div>
+                <div class="kpi-value">4 a 6 un.</div>
+                <div class="kpi-note">Atacado sem exigir CNPJ</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">DTF Têxtil por Metro</div>
+                <div class="kpi-value">R$ 49,99</div>
+                <div class="kpi-note">Rende 6–12 artes + golas</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Base Verificada SP</div>
+                <div class="kpi-value" id="kpi-total-suppliers">34 locais</div>
+                <div class="kpi-note">5 pilares • ZS, Centro &amp; SP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SEÇÃO 2: ROTA ESTRATÉGICA (GRAJAÚ -> ZONA SUL VS. POLOS ATACADISTAS)
+           ==================================================================== -->
+      <section id="rotas" class="report-section">
+        <div class="section-header">
+          <div>
+            <div class="section-index">Módulo 02 // Inteligência Geográfica</div>
+            <h2 class="section-title">Rota Estratégica: Grajaú → Zona Sul vs. Polos Atacadistas</h2>
+            <p class="section-desc">Critério financeiro objetivo para decidir entre resolver perto de casa na Zona Sul ou concentrar compras de 1 manhã no Brás / Bom Retiro / 25 de Março.</p>
+          </div>
+        </div>
+
+        <div class="routes-grid">
+          <!-- Rota 1: Polo Brás / Centro -->
+          <article class="route-card route-card--featured">
+            <div>
+              <div class="route-top">
+                <span class="badge-dark">Rota Principal • Lote Drop 01</span>
+                <span class="route-dist">~23 km • CPTM Linha 9 + 3</span>
+              </div>
+              <h3 class="route-title">Circuito 1 Manhã na Rua Bresser (Brás / Centro)</h3>
+              <p class="route-when"><strong>Quando compensa:</strong> Lotes de 12 a 40+ camisetas. Reduz o custo unitário em 25%–35% e resolve 3 pilares caminhando 600 metros.</p>
+              <ol class="route-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <div><strong>08h30 • Blanks 30.1:</strong> Comprar grade na <strong>Índice Malhas</strong> (R. Bresser, 599 — atacado a partir de 6 un.) comparando modelagem oversized na <strong>El Elyon</strong> (nº 815) e <strong>Camisetas Premium</strong> (R. Miller, 293).</div>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <div><strong>10h00 • DTF + Gola SGL:</strong> Ir a pé ao <strong>Ponto da Estampa</strong> (R. Bresser, 754). Imprimir 1m de DTF (R$ 49,99) com estampas + etiquetas internas de gola e prensar as peças na hora.</div>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <div><strong>11h30 • Embalagens &amp; Lacres:</strong> Fechar sacos Zip Lock foscos 30x40cm, envelopes coextrusados e lacres de tag na <strong>SS Embalagens</strong> (R. Rodrigues dos Santos, 214).</div>
+                </li>
+              </ol>
+            </div>
+            <div class="route-footer no-print">
+              <span>Custo transp. CPTM/Metrô: ~R$ 11–16</span>
+              <button type="button" class="btn-accent-link" onclick="jumpToFilter('all', 'bras_centro')">Filtrar Brás / Centro →</button>
+            </div>
+          </article>
+
+          <!-- Rota 2: Zona Sul -->
+          <article class="route-card">
+            <div>
+              <div class="route-top">
+                <span class="badge-neutral">Rota Local • Zona Sul</span>
+                <span class="route-dist">1,7 a 10,7 km do Grajaú</span>
+              </div>
+              <h3 class="route-title">Operação Curta: Grajaú + Jurubatuba + Santo Amaro</h3>
+              <p class="route-when"><strong>Quando compensa:</strong> Peça-piloto unitária (1–3 un.), impressão de tags gráficas, reposição rápida de plástico e despacho de vendas.</p>
+              <ol class="route-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <div><strong>Amostra Rápida (2–8 km):</strong> Blank avulso no <strong>Império da Sublimação</strong> (Santo Amaro) e teste de prensa local na <strong>Estamparia HK</strong> (Cocaia) ou <strong>AER Custom</strong> (Pq. Grajaú).</div>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <div><strong>Tags &amp; Plásticos (7–10 km):</strong> Hang tags Couché 300g/Kraft na <strong>Tag-iD Solutions</strong> ou <strong>PlayGráfica</strong> + pacotes PP/envelopes na <strong>SAMPLASTIC</strong> (Jurubatuba).</div>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <div><strong>Escala Silk &amp; Envio:</strong> A partir de 30 peças/arte, migrar para serigrafia na <strong>Silk Screen Kato</strong> ou <strong>JS Estamparia</strong>; despachar na <strong>AGF Belmira Marin</strong> ou <strong>Jadlog Socorro</strong>.</div>
+                </li>
+              </ol>
+            </div>
+            <div class="route-footer no-print">
+              <span>Zero viagem longa • Eixo Belmira / Linha 9</span>
+              <button type="button" class="btn-accent-link" onclick="jumpToFilter('all', 'zona_sul')">Filtrar Zona Sul →</button>
+            </div>
+          </article>
+
+          <!-- Rota 3: Híbrida / Remota -->
+          <article class="route-card">
+            <div>
+              <div class="route-top">
+                <span class="badge-accent">Rota Híbrida • Reposição</span>
+                <span class="route-dist">Pedido Remoto → Grajaú</span>
+              </div>
+              <h3 class="route-title">Compra Digital + Coleta Expressa SP</h3>
+              <p class="route-when"><strong>Quando compensa:</strong> A partir do 2º lote (fornecedor já homologado) ou para aproveitar preço industrial de tags e blanks online sem sair do bairro.</p>
+              <ol class="route-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <div><strong>Blanks &amp; Tags Online:</strong> Pedir 30.1 penteada no <strong>Grupo Lima Gonçalves</strong> (MOQ R$ 100) e 100–250 tags + adesivos na <strong>Printi</strong> (retirada em ponto parceiro Zona Sul).</div>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <div><strong>Coleta Lalamove no Brás:</strong> Fechar reposição via WhatsApp na Índice Malhas + SS Embalagens e enviar 1 motoboy coletar tudo direto para o Grajaú (~R$ 42–60, poupando 3h30).</div>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <div><strong>Frete E-commerce c/ 40% OFF:</strong> Emitir etiquetas Correios/Jadlog no <strong>Melhor Envio</strong> com CPF + Declaração de Conteúdo, sem mensalidade.</div>
+                </li>
+              </ol>
+            </div>
+            <div class="route-footer no-print">
+              <span>Máxima economia de tempo operacional</span>
+              <button type="button" class="btn-accent-link" onclick="jumpToFilter('all', 'online_sp')">Filtrar Online / SP →</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Nota Tática de Engenharia de Produto SGL -->
+        <div class="tactical-banner">
+          <div>
+            <div class="tactical-kicker">Engenharia de Custo SGL // Personalização Interna de Gola</div>
+            <h3 class="tactical-title">Como eliminar o pedido mínimo de 1.000 etiquetas bordadas no Drop 01</h3>
+            <p class="tactical-text">
+              Compre camisetas lisas sem etiqueta fixa de marca (ou com etiqueta fácil de destacar) e encaixe <strong>20 a 40 etiquetas internas SGL</strong> (Logo + Tamanho P/M/G/GG + <em>100% Algodão Fio 30.1 Penteado • Feito no Brasil</em> + símbolos de lavagem) nos espaços livres do seu metro de DTF (57×100cm). Custo marginal próximo de <strong>R$ 0,00</strong>, zero incômodo na nuca e percepção imediata de marca autoral.
+            </p>
+          </div>
+          <a href="#simulador" class="btn-light no-print">Simular Lote Drop 01 →</a>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SEÇÃO 3: DIRETÓRIO INTERATIVO DE FORNECEDORES VERIFICADOS
+           ==================================================================== -->
+      <section id="fornecedores" class="report-section">
+        <div class="section-header">
+          <div>
+            <div class="section-index">Módulo 03 // Base Verificada São Paulo</div>
+            <h2 class="section-title">Diretório Interativo de Fornecedores</h2>
+            <p class="section-desc">Estabelecimentos reais verificados nos 5 pilares operacionais da SIGNALS, com MOQ, faixa de preço, especificações técnicas, síntese de avaliações e link direto para fotos e fachada no Google Maps.</p>
+          </div>
+        </div>
+
+        <!-- Painel de Busca, Filtros e Ordenação -->
+        <div class="filter-panel no-print">
+          <div class="filter-top-row">
+            <div class="field-group">
+              <label for="supplier-search" class="field-label">Busca em Tempo Real (Nome, Produto, Malha ou Bairro)</label>
+              <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="supplier-search" class="input-control input-control--search" placeholder="Ex: 30.1 penteado, oversized, DTF, zip lock, Santo Amaro, Bresser..." autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="supplier-sort" class="field-label">Ordenar Resultados Por</label>
+              <select id="supplier-sort" class="select-control">
+                <option value="rating_desc">Melhor Avaliação (★ Nota &amp; Volume)</option>
+                <option value="moq_asc">Menor Pedido Mínimo (MOQ)</option>
+                <option value="region_dist">Região (Mais Próximos do Grajaú)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-pills-grid">
+            <div class="field-group">
+              <span class="field-label">Filtrar por Categoria</span>
+              <div class="pill-row" id="category-pills" role="group" aria-label="Filtro por categoria">
+                <button type="button" class="filter-pill active" data-cat="all">Todos</button>
+                <button type="button" class="filter-pill" data-cat="camisetas">Camisetas Lisas</button>
+                <button type="button" class="filter-pill" data-cat="estamparia">Estamparia</button>
+                <button type="button" class="filter-pill" data-cat="tags">Tags</button>
+                <button type="button" class="filter-pill" data-cat="embalagens">Embalagens</button>
+                <button type="button" class="filter-pill" data-cat="logistica">Entregas/Logística</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Filtrar por Região</span>
+              <div class="pill-row" id="region-pills" role="group" aria-label="Filtro por região">
+                <button type="button" class="filter-pill active" data-reg="all">Todas</button>
+                <button type="button" class="filter-pill" data-reg="zona_sul">Zona Sul</button>
+                <button type="button" class="filter-pill" data-reg="bras_centro">Brás / Centro</button>
+                <button type="button" class="filter-pill" data-reg="online_sp">Online / Retirada SP</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-status-bar no-print">
+          <div id="results-counter" class="tabular">Exibindo <strong>34</strong> de 34 fornecedores mapeados</div>
+          <button type="button" id="btn-clear-filters" class="btn-accent-link" style="display: none;" onclick="resetDirectoryFilters()">Limpar filtros ativos ×</button>
+        </div>
+
+        <!-- Grid de Cards de Fornecedores -->
+        <div id="suppliers-grid" class="suppliers-grid"></div>
+      </section>
+
+      <!-- ====================================================================
+           SEÇÃO 4: TABELAS COMPARATIVAS TÉCNICAS
+           ==================================================================== -->
+      <section id="comparativos" class="report-section">
+        <div class="section-header">
+          <div>
+            <div class="section-index">Módulo 04 // Especificação Técnica</div>
+            <h2 class="section-title">Tabelas Comparativas Técnicas</h2>
+            <p class="section-desc">Parâmetros objetivos de engenharia têxtil e embalagem para calibrar qualidade, durabilidade e margem no Drop 01 da SIGNALS.</p>
+          </div>
+        </div>
+
+        <div class="comp-stack">
+          <!-- Tabela 4.1: Estamparia -->
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3 class="table-card-title">4.1 Estamparia &amp; Gola: DTF Têxtil vs. Silk Screen vs. Etiqueta Interna</h3>
+              <span class="table-card-verdict">Veredito Drop 01: DTF por Metro + Etiqueta Gola DTF</span>
+            </div>
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>Critério Técnico</th>
+                  <th class="col-rec">DTF Têxtil (Filme por Metro)</th>
+                  <th>Silk Screen (Serigrafia)</th>
+                  <th>Etiqueta de Gola (DTF vs. Bordada)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="crit-col">Custo por Tiragem &amp; Setup</td>
+                  <td class="col-rec" data-label="DTF Têxtil (Recomendado Drop 01)"><strong>Zero custo de matriz.</strong> R$ 48–55/metro linear (57×100cm) + R$ 3,50–5,00 por prensagem. Viabiliza 6 a 25 peças com múltiplas artes.</td>
+                  <td data-label="Silk Screen (Serigrafia)">Gravação de tela (~R$ 65–85 por cor). Dilui bem apenas acima de <strong>30 a 50 peças idênticas</strong> (custo cai para R$ 7–12/peça).</td>
+                  <td data-label="Etiqueta de Gola"><strong>DTF Gola:</strong> R$ 0,20–0,50/un. na sobra do metro. <strong>Bordada Alta Definição:</strong> exige lote de 500–1.000 un. (~R$ 380–550).</td>
+                </tr>
+                <tr>
+                  <td class="crit-col">Toque na Camiseta</td>
+                  <td class="col-rec" data-label="DTF Têxtil (Recomendado Drop 01)">Filme poliuretano flexível ultrafino. Excelente em tipografias, logos SGL e artes vazadas; evitar chapados plásticos gigantes no peito.</td>
+                  <td data-label="Silk Screen (Serigrafia)"><strong>Toque zero</strong> (tinta base d'água/discharge) ou relevo macio fosco. Máxima respirabilidade em estampas grandes nas costas.</td>
+                  <td data-label="Etiqueta de Gola">DTF funde nas fibras do algodão: zero atrito no pescoço e visual limpo internacional.</td>
+                </tr>
+                <tr>
+                  <td class="crit-col">Durabilidade</td>
+                  <td class="col-rec" data-label="DTF Têxtil (Recomendado Drop 01)"><strong>40 a 60+ lavagens</strong> quando prensado a 160°C por 15s com dupla batida de fixação (lavar do avesso, sem secadora quente).</td>
+                  <td data-label="Silk Screen (Serigrafia)"><strong>60 a 100+ lavagens</strong> (cura em estufa a 165°C). Padrão definitivo para reedições contínuas de best-sellers.</td>
+                  <td data-label="Etiqueta de Gola">Alta aderência no canelado ou meia-lua interna; não desbota durante a vida útil da peça.</td>
+                </tr>
+                <tr>
+                  <td class="crit-col">Indicação SGL</td>
+                  <td class="col-rec" data-label="DTF Têxtil (Recomendado Drop 01)"><strong>Escolha ideal para o Drop 01 (10 a 25 peças):</strong> permite testar 2–3 variações gráficas com risco financeiro mínimo.</td>
+                  <td data-label="Silk Screen (Serigrafia)">Migrar no <strong>Drop 02 / Reposição</strong> para as artes campeãs de venda com tiragem superior a 30 unidades por estampa.</td>
+                  <td data-label="Etiqueta de Gola">Aplicar DTF de gola + costurar apenas a mini etiqueta obrigatória de composição CNPJ/CPF na lateral interna.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tabela 4.2: Malhas -->
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3 class="table-card-title">4.2 Engenharia de Malha: 30.1 Cardado vs. 30.1 Penteado vs. Heavyweight</h3>
+              <span class="table-card-verdict">Veredito Drop 01: 100% Algodão 30.1 Penteado (ou 180g+ Street)</span>
+            </div>
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>Parâmetro Têxtil</th>
+                  <th>Fio 30.1 Padrão (Cardado)</th>
+                  <th class="col-rec">Fio 30.1 Penteado Premium</th>
+                  <th>Streetwear / Heavyweight (26.1 ou 20.1)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="crit-col">Gramatura &amp; Fibra</td>
+                  <td data-label="Fio 30.1 Padrão (Cardado)"><strong>145 a 160 g/m².</strong> Fibras curtas não penteadas; superfície mais áspera e propensa a <em>pilling</em> (bolinhas) após 4–5 lavagens.</td>
+                  <td class="col-rec" data-label="Fio 30.1 Penteado Premium"><strong>165 a 180 g/m².</strong> Passa por penteadeira que remove fibras curtas: toque sedoso, trama fechada, zero transparência no branco/off-white.</td>
+                  <td data-label="Streetwear / Heavyweight"><strong>185 a 230 g/m².</strong> Malha encorpada e estruturada, caimento boxy/oversized com ombro deslocado e gola ribana 2,5 a 3,0 cm.</td>
+                </tr>
+                <tr>
+                  <td class="crit-col">Encolhimento Médio</td>
+                  <td data-label="Fio 30.1 Padrão (Cardado)">Alto (<strong>5% a 8%</strong> no comprimento) se não pré-encolhida.</td>
+                  <td class="col-rec" data-label="Fio 30.1 Penteado Premium">Controlado (<strong>3% a 5%</strong> em malha ramada/pré-lavada). Mantém geometria de tronco e gola.</td>
+                  <td data-label="Streetwear / Heavyweight">Baixo (<strong>2% a 4%</strong>), especialmente em malhas pré-encolhidas com acabamento peletizado ou estonado.</td>
+                </tr>
+                <tr>
+                  <td class="crit-col">Custo Blank SP &amp; Ticket</td>
+                  <td data-label="Fio 30.1 Padrão (Cardado)">Custo: <strong>R$ 16 – R$ 22</strong>. Ticket teto baixo (cara de camiseta promocional/evento).</td>
+                  <td class="col-rec" data-label="Fio 30.1 Penteado Premium">Custo: <strong>R$ 26 – R$ 34</strong>. Sustenta preço de venda entre <strong>R$ 99,90 e R$ 129,90</strong> com margem &gt;58%.</td>
+                  <td data-label="Streetwear / Heavyweight">Custo: <strong>R$ 32 – R$ 44</strong>. Sustenta posicionamento <strong>R$ 129,90 a R$ 169,90</strong> para cápsulas pesadas.</td>
+                </tr>
+                <tr>
+                  <td class="crit-col">Percepção de Valor SGL</td>
+                  <td data-label="Fio 30.1 Padrão (Cardado)">Descartar para linha comercial; usar apenas como retalho de teste térmico na prensa.</td>
+                  <td class="col-rec" data-label="Fio 30.1 Penteado Premium"><strong>Ponto ótimo do Drop 01:</strong> caimento limpo, fresco para o clima de SP, fácil reposição e excelente ancoragem para DTF.</td>
+                  <td data-label="Streetwear / Heavyweight">Excelente para 1 SKU âncora (ex: Oversized Preta ou Off-White) elevando a imagem editorial da marca.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tabela 4.3: Embalagens -->
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3 class="table-card-title">4.3 Arquitetura de Embalagem: Armazenamento &amp; Despacho</h3>
+              <span class="table-card-verdict">Veredito Drop 01: Zip Lock Fosco 30×40 + Envelope Coextrusado</span>
+            </div>
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>Componente</th>
+                  <th class="col-rec">Saco Zip Lock Fosco / EVA (30×40cm)</th>
+                  <th>Saco PP Transparente Adesivado</th>
+                  <th>Envelope Coextrusado de Segurança</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="crit-col">Função Operacional</td>
+                  <td class="col-rec" data-label="Saco Zip Lock Fosco (30×40cm)">Apresentação primária da camiseta, proteção contra poeira/umidade no estoque e experiência tátil de unboxing.</td>
+                  <td data-label="Saco PP Adesivado">Proteção básica higiênica de estoque com aba colante descartável.</td>
+                  <td data-label="Envelope Coextrusado de Segurança">Embalagem externa obrigatória para transporte via Correios, Jadlog e motoboy.</td>
+                </tr>
+                <tr>
+                  <td class="crit-col">Custo Unitário SP</td>
+                  <td class="col-rec" data-label="Saco Zip Lock Fosco (30×40cm)"><strong>R$ 1,25 a R$ 1,95 / un.</strong> (pacote c/ 50 un. no Brás/Bom Retiro).</td>
+                  <td data-label="Saco PP Adesivado"><strong>R$ 0,25 a R$ 0,40 / un.</strong> (+ R$ 0,13 de adesivo redondo SGL para fechar).</td>
+                  <td data-label="Envelope Coextrusado de Segurança"><strong>R$ 0,45 a R$ 0,75 / un.</strong> no formato 26×36cm (1 peça) ou 32×40cm (2 peças).</td>
+                </tr>
+                <tr>
+                  <td class="crit-col">Impacto na Marca SGL</td>
+                  <td class="col-rec" data-label="Saco Zip Lock Fosco (30×40cm)"><strong>Altíssimo retorno por ~R$ 1,50 extra:</strong> acabamento acetinado fosco, reutilizável em viagens pelo cliente e dispensa caixa de papelão cara.</td>
+                  <td data-label="Saco PP Adesivado">Funcional e muito econômico, mas rasga ao abrir e transmite acabamento mais básico de varejo comum.</td>
+                  <td data-label="Envelope Coextrusado de Segurança">Filme dupla face (preto interno opaco + branco/preto externo) com cola hot-melt inviolável e impermeável à chuva.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SEÇÃO 5: SIMULADOR FINANCEIRO — DROP 01 (SGL)
+           ==================================================================== -->
+      <section id="simulador" class="report-section">
+        <div class="section-header">
+          <div>
+            <div class="section-index">Módulo 05 // Viabilidade Econômica &amp; Pricing</div>
+            <h2 class="section-title">Simulador Financeiro — Drop 01 (SGL)</h2>
+            <p class="section-desc">Edite os parâmetros reais de produção para calcular custo unitário completo, capital necessário, lucro líquido por peça, margem e ponto de equilíbrio. Valores salvos automaticamente neste dispositivo.</p>
+          </div>
+        </div>
+
+        <!-- Presets Rápidos -->
+        <div class="sim-presets no-print">
+          <span class="field-label" style="margin-right: 4px;">Cenários Prontos:</span>
+          <button type="button" class="btn-secondary" onclick="applySimPreset('piloto')">Lote Piloto Enxuto (12 un.)</button>
+          <button type="button" class="btn-secondary" onclick="applySimPreset('padrao')">Drop 01 Padrão 30.1 Penteada (20 un.)</button>
+          <button type="button" class="btn-secondary" onclick="applySimPreset('heavy')">Drop 01 Heavyweight Oversized (30 un.)</button>
+          <button type="button" class="btn-accent-link" style="margin-left: auto;" onclick="applySimPreset('padrao')">Restaurar padrão</button>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Coluna Esquerda: Inputs & Sliders -->
+          <div class="sim-inputs-card">
+            <!-- 1. Quantidade -->
+            <div class="sim-control">
+              <div class="sim-control-head">
+                <label for="sim-qty-num" class="sim-label">
+                  1. Quantidade de Camisetas do Lote
+                  <span class="sim-hint">Grade sugerida p/ 20 un.: 3 P • 7 M • 7 G • 3 GG</span>
+                </label>
+                <div class="sim-num-wrap">
+                  <input type="number" id="sim-qty-num" class="sim-num-input" min="4" max="200" step="1" value="20" />
+                  <span class="sim-num-prefix">un.</span>
+                </div>
+              </div>
+              <input type="range" id="sim-qty-range" class="sim-slider no-print" min="4" max="120" step="1" value="20" aria-label="Slider quantidade de camisetas" />
+            </div>
+
+            <!-- 2. Peça Lisa -->
+            <div class="sim-control">
+              <div class="sim-control-head">
+                <label for="sim-blank-num" class="sim-label">
+                  2. Custo da Peça Lisa (Blank)
+                  <span class="sim-hint">Ref. SP: R$ 22 (básica) • R$ 31,90 (30.1 penteada) • R$ 38 (heavy/oversized)</span>
+                </label>
+                <div class="sim-num-wrap">
+                  <span class="sim-num-prefix">R$</span>
+                  <input type="number" id="sim-blank-num" class="sim-num-input" min="10" max="90" step="0.10" value="31.90" />
+                </div>
+              </div>
+              <input type="range" id="sim-blank-range" class="sim-slider no-print" min="14" max="65" step="0.10" value="31.90" aria-label="Slider custo da peça lisa" />
+            </div>
+
+            <!-- 3. Estampa + Gola -->
+            <div class="sim-control">
+              <div class="sim-control-head">
+                <label for="sim-print-num" class="sim-label">
+                  3. Estampa + Etiqueta Interna de Gola (por peça)
+                  <span class="sim-hint">Ref. DTF Brás diluído + prensagem: R$ 7,50 (1 lado) a R$ 13,50 (frente+costas+gola)</span>
+                </label>
+                <div class="sim-num-wrap">
+                  <span class="sim-num-prefix">R$</span>
+                  <input type="number" id="sim-print-num" class="sim-num-input" min="0" max="50" step="0.10" value="9.50" />
+                </div>
+              </div>
+              <input type="range" id="sim-print-range" class="sim-slider no-print" min="3" max="30" step="0.10" value="9.50" aria-label="Slider custo de estampa" />
+            </div>
+
+            <!-- 4. Tag Personalizada -->
+            <div class="sim-control">
+              <div class="sim-control-head">
+                <label for="sim-tag-num" class="sim-label">
+                  4. Tag Personalizada + Lacre/Cordão (por peça)
+                  <span class="sim-hint">Ref. Hang tag Couché 300g/Kraft (R$ 0,45–0,65) + lacre pino/cordão (R$ 0,15–0,25)</span>
+                </label>
+                <div class="sim-num-wrap">
+                  <span class="sim-num-prefix">R$</span>
+                  <input type="number" id="sim-tag-num" class="sim-num-input" min="0" max="10" step="0.05" value="0.75" />
+                </div>
+              </div>
+              <input type="range" id="sim-tag-range" class="sim-slider no-print" min="0" max="4" step="0.05" value="0.75" aria-label="Slider custo da tag" />
+            </div>
+
+            <!-- 5. Embalagem -->
+            <div class="sim-control">
+              <div class="sim-control-head">
+                <label for="sim-pack-num" class="sim-label">
+                  5. Embalagem: Armazenamento + Envio (por peça)
+                  <span class="sim-hint">Ref. PP + envelope (~R$ 0,95) ou Zip Lock Fosco 30×40 + envelope (~R$ 2,35)</span>
+                </label>
+                <div class="sim-num-wrap">
+                  <span class="sim-num-prefix">R$</span>
+                  <input type="number" id="sim-pack-num" class="sim-num-input" min="0" max="15" step="0.05" value="2.35" />
+                </div>
+              </div>
+              <input type="range" id="sim-pack-range" class="sim-slider no-print" min="0.30" max="8" step="0.05" value="2.35" aria-label="Slider custo da embalagem" />
+            </div>
+
+            <!-- 6. Frete / Deslocamento -->
+            <div class="sim-control">
+              <div class="sim-control-head">
+                <label for="sim-freight-num" class="sim-label">
+                  6. Frete de Insumos / Deslocamento Total do Lote
+                  <span class="sim-hint">Custo total do lote: ~R$ 15 (CPTM ida/volta) ou ~R$ 45–60 (coleta motoboy/frete SP)</span>
+                </label>
+                <div class="sim-num-wrap">
+                  <span class="sim-num-prefix">R$</span>
+                  <input type="number" id="sim-freight-num" class="sim-num-input" min="0" max="500" step="1" value="45" />
+                </div>
+              </div>
+              <input type="range" id="sim-freight-range" class="sim-slider no-print" min="0" max="200" step="1" value="45" aria-label="Slider frete e deslocamento do lote" />
+            </div>
+
+            <!-- 7. Preço de Venda -->
+            <div class="sim-control">
+              <div class="sim-control-head">
+                <label for="sim-price-num" class="sim-label">
+                  7. Preço de Venda Sugerido SGL (por unidade)
+                  <span class="sim-hint">Faixa competitiva marcas independentes SP: R$ 99,90 a R$ 149,90</span>
+                </label>
+                <div class="sim-num-wrap">
+                  <span class="sim-num-prefix">R$</span>
+                  <input type="number" id="sim-price-num" class="sim-num-input" min="30" max="500" step="0.10" value="119.90" />
+                </div>
+              </div>
+              <input type="range" id="sim-price-range" class="sim-slider no-print" min="59.90" max="249.90" step="0.10" value="119.90" aria-label="Slider preço de venda sugerido" />
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Painel Executivo de Resultados -->
+          <div class="sim-results-card" aria-live="polite">
+            <div class="sim-res-header">
+              <span class="sim-res-kicker">Demonstrativo do Lote • Drop 01</span>
+              <span id="out-qty-badge" class="mono" style="font-size: 12px; background: #27272A; padding: 3px 9px; border-radius: 4px;">20 camisetas</span>
+            </div>
+
+            <div class="sim-metrics-grid">
+              <div class="sim-metric-box">
+                <div class="sim-m-label">Custo Unitário Total</div>
+                <div id="out-unit-cost" class="sim-m-val">R$ 46,75</div>
+                <div id="out-freight-unit" class="sim-m-sub">Inclui R$ 2,25/un. logística</div>
+              </div>
+
+              <div class="sim-metric-box">
+                <div class="sim-m-label">Investimento Total do Lote</div>
+                <div id="out-total-invest" class="sim-m-val">R$ 935,00</div>
+                <div class="sim-m-sub">Capital total de giro inicial</div>
+              </div>
+
+              <div class="sim-metric-box">
+                <div class="sim-m-label">Lucro Líquido por Peça</div>
+                <div id="out-unit-profit" class="sim-m-val sim-m-val--positive">R$ 73,15</div>
+                <div id="out-markup" class="sim-m-sub">Markup: 2,56× sobre custo</div>
+              </div>
+
+              <div class="sim-metric-box">
+                <div class="sim-m-label">Margem Bruta / Peça (%)</div>
+                <div id="out-margin-pct" class="sim-m-val">61,0%</div>
+                <div id="out-margin-status" class="sim-m-sub">Saudável (&gt;55% p/ reinvestir)</div>
+              </div>
+
+              <div class="sim-metric-box sim-metric-box--span2">
+                <div>
+                  <div class="sim-m-label">Faturamento Bruto (100% do Lote)</div>
+                  <div id="out-gross-rev" class="sim-m-val">R$ 2.398,00</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="sim-m-label">Lucro Líquido do Lote</div>
+                  <div id="out-total-profit" class="sim-m-val sim-m-val--positive">R$ 1.463,00</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Composição Visual do Custo Unitário -->
+            <div class="breakdown-section">
+              <div class="sim-m-label">Composição do Custo Unitário</div>
+              <div class="breakdown-bar" aria-hidden="true">
+                <div id="bar-blank" class="bd-seg-blank" style="width: 68%"></div>
+                <div id="bar-print" class="bd-seg-print" style="width: 20%"></div>
+                <div id="bar-pack" class="bd-seg-pack" style="width: 7%"></div>
+                <div id="bar-log" class="bd-seg-log" style="width: 5%"></div>
+              </div>
+              <div class="breakdown-legend tabular">
+                <div class="legend-item">
+                  <span><i class="legend-dot bd-seg-blank"></i>Peça Lisa</span>
+                  <strong id="leg-blank">68%</strong>
+                </div>
+                <div class="legend-item">
+                  <span><i class="legend-dot bd-seg-print"></i>Estampa + Gola</span>
+                  <strong id="leg-print">20%</strong>
+                </div>
+                <div class="legend-item">
+                  <span><i class="legend-dot bd-seg-pack"></i>Tag + Embalagem</span>
+                  <strong id="leg-pack">7%</strong>
+                </div>
+                <div class="legend-item">
+                  <span><i class="legend-dot bd-seg-log"></i>Frete/Desloc.</span>
+                  <strong id="leg-log">5%</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ponto de Equilíbrio -->
+            <div class="sim-breakeven-box">
+              <div class="be-top">
+                <span>Ponto de Equilíbrio (Payback do Lote):</span>
+                <span id="out-breakeven" class="be-val">8 unidades</span>
+              </div>
+              <p id="out-breakeven-note" class="be-note">
+                Vendendo 8 das 20 camisetas (40% do estoque), você recupera 100% do investimento de R$ 935,00. As 12 camisetas restantes geram caixa livre para financiar o Drop 02.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SEÇÃO 6: CHECKLIST OPERACIONAL DE CAMPO
+           ==================================================================== -->
+      <section id="checklist" class="report-section">
+        <div class="section-header">
+          <div>
+            <div class="section-index">Módulo 06 // Execução Passo a Passo</div>
+            <h2 class="section-title">Checklist Operacional de Campo — Drop 01</h2>
+            <p class="section-desc">Roteiro prático da preparação dos arquivos no Grajaú e compra da primeira amostra até a conferência de qualidade e despacho do primeiro pedido. Progresso salvo automaticamente no navegador.</p>
+          </div>
+        </div>
+
+        <div class="checklist-toolbar">
+          <div class="cl-progress-wrap">
+            <div class="cl-progress-meta tabular">
+              <span id="cl-progress-label">0 de 20 etapas concluídas</span>
+              <span id="cl-progress-pct" class="mono">0%</span>
+            </div>
+            <div class="cl-bar-track">
+              <div id="cl-bar-fill" class="cl-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="header-actions no-print">
+            <button type="button" id="btn-toggle-pending" class="btn-secondary" onclick="toggleChecklistFilter()">Mostrar apenas pendentes</button>
+            <button type="button" class="btn-secondary" onclick="resetChecklistState()">Zerar checklist</button>
+          </div>
+        </div>
+
+        <div id="checklist-grid" class="checklist-grid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       RODAPÉ EDITORIAL
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SIGNALS (SGL)</strong> — Central Estratégica de Produção &amp; Supply Chain Têxtil (Drop 01 • Exclusivo Camisetas)</div>
+      <div class="mono">Base Grajaú • Zona Sul • São Paulo/SP • Confirme horários e estoque via WhatsApp antes do deslocamento</div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT PURO: BASE DE DADOS VERIFICADA, FILTROS, SIMULADOR & CHECKLIST
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. BASE DE DADOS REAL E VERIFICADA DE FORNECEDORES (34 ESTABELECIMENTOS)
+       ------------------------------------------------------------------------ */
+    const SUPPLIERS = [
+      /* ================= PILAR 1: CAMISETAS LISAS (BLANKS) ================= */
+      {
+        id: "indice-malhas-bras",
+        name: "Índice Malhas — Unidade Brás",
+        category: "camisetas",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 23.6,
+        distanceLabel: "23,6 km do Grajaú",
+        address: "Rua Bresser, 599 - Brás, São Paulo - SP, 03017-000",
+        hours: "Seg–Sex 08h–17h • Sáb 08h–13h",
+        logisticsNote: "CPTM Linha 9 (Grajaú → Pinheiros/Osasco ou integração Santo Amaro/Luz) + Linha 3 até Estação Brás + 7 min a pé na R. Bresser.",
+        moqUnits: 6,
+        moqLabel: "6 peças (atacado automático no balcão)",
+        priceRange: "R$ 21,90 – R$ 36,90 / un.",
+        technicalQuality: "Confecção própria (+30 anos). Camisetas 100% algodão fio 30.1 penteado, gola em ribana estruturada, costura reforçada ombro a ombro e opção de impressão DTF no mesmo local.",
+        rating: 4.9,
+        reviews: 506,
+        praise: "Malha consistente que não torce pós-lavagem, atendimento ágil via WhatsApp e facilidade para enviar motoboy retirar reposições.",
+        attention: "Loja movimentada após as 10h30 e aos sábados; chegar na abertura (08h) garante conferência calma de grade e cores.",
+        phone: "(11) 2692-5976",
+        site: "https://www.indicemalhas.com.br",
+        mapsQuery: "Índice Malhas Rua Bresser 599 Brás São Paulo SP",
+        featured: "RECOMENDADO DROP 01"
+      },
+      {
+        id: "camisetas-premium-atacado",
+        name: "Camisetas Premium Atacado",
+        category: "camisetas",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 22.9,
+        distanceLabel: "22,9 km do Grajaú",
+        address: "Rua Miller, 293, Loja 16 - Brás, São Paulo - SP, 03011-011",
+        hours: "Seg–Sex 08h–17h",
+        logisticsNote: "A 650m da Estação Brás e a 5 min de caminhada da Rua Bresser; fácil encaixar antes de ir à estamparia.",
+        moqUnits: 6,
+        moqLabel: "6 a 10 peças no balcão (consultar grade)",
+        priceRange: "R$ 27,90 – R$ 41,90 / un.",
+        technicalQuality: "Foco exclusivo em blanks para marcas próprias (private label): algodão 30.1 penteado macio e modelagem streetwear com gola mais larga sem etiqueta intrusiva.",
+        rating: 4.8,
+        reviews: 36,
+        praise: "Acabamento de costura e caimento visivelmente superiores às camisetas promocionais comuns do Brás.",
+        attention: "Não abre aos sábados; confirmar disponibilidade de tamanhos P/M/G/GG em preto e off-white pelo WhatsApp antes de sair.",
+        phone: "(19) 98806-6226",
+        site: "https://camisetapremiumatacado.com.br",
+        mapsQuery: "Camisetas Premium Atacado Rua Miller 293 Brás São Paulo SP",
+        featured: "FOCO MARCA PRÓPRIA"
+      },
+      {
+        id: "camisetas-el-elyon",
+        name: "Camisetas El Elyon",
+        category: "camisetas",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 23.5,
+        distanceLabel: "23,5 km do Grajaú",
+        address: "Rua Bresser, 815 - Brás, São Paulo - SP, 03017-000",
+        hours: "Seg–Sex 08h–17h • Sáb 09h–13h",
+        logisticsNote: "Mesma calçada comercial do corredor Bresser (a 220m da Índice Malhas e 60m do Ponto da Estampa).",
+        moqUnits: 6,
+        moqLabel: "6 peças no balcão (site B2B especial c/ CNPJ)",
+        priceRange: "R$ 28,00 – R$ 38,00 / un. (Oversized ~R$ 31,04 Pix)",
+        technicalQuality: "Trabalha com três linhas claras de camisetas: Básica 30.1, Linha Premium penteada e Camiseta Oversized pronta entrega (preto, off-white e cores sazonais).",
+        rating: 4.1,
+        reviews: 225,
+        praise: "Excelente custo-benefício na modelagem Oversized pronta para estampar e desconto direto no Pix.",
+        attention: "Conferir peça a peça a simetria de gola e barra no balcão; condições de atacado profundo no site exigem CNPJ de vestuário.",
+        phone: "(11) 91709-0454",
+        site: "https://www.camisetaselelyon.com.br",
+        mapsQuery: "Camisetas El Elyon Rua Bresser 815 Brás São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "t-gushi-camisetas",
+        name: "T. Gushi Camisetas",
+        category: "camisetas",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 23.6,
+        distanceLabel: "23,6 km do Grajaú",
+        address: "Rua Bresser, 768 - Brás, São Paulo - SP, 03017-000",
+        hours: "Seg–Sex 08h30–17h",
+        logisticsNote: "Em frente ao Ponto da Estampa (R. Bresser, 754) — permite comprar os blanks e atravessar a rua para prensar o DTF.",
+        moqUnits: 10,
+        moqLabel: "10 peças balcão SP (30 un. + CNPJ p/ despacho)",
+        priceRange: "R$ 19,90 – R$ 32,90 / un.",
+        technicalQuality: "Confecção industrial tradicional com amplo estoque em 100% algodão fio 30.1, cores sólidas estáveis entre lotes e grade estendida até tamanhos especiais.",
+        rating: 4.3,
+        reviews: 672,
+        praise: "Regularidade de estoque para reposição futura da mesma cor e localização imbatível na Bresser.",
+        attention: "Fechada aos sábados e política rígida de CNPJ para pedidos enviados por transportadora; no balcão presencial a compra é rápida.",
+        phone: "(11) 2692-8213",
+        site: "https://tgushicamisetas.com.br",
+        mapsQuery: "T. Gushi Camisetas Rua Bresser 768 Brás São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "imperio-sublimacao-santo-amaro",
+        name: "Império da Sublimação & Camisetas Lisas",
+        category: "camisetas",
+        regionGroup: "zona_sul",
+        neighborhood: "Santo Amaro",
+        distanceKm: 8.5,
+        distanceLabel: "8,5 km do Grajaú",
+        address: "Rua Promotor Gabriel Nettuzzi Perez, 375 - Santo Amaro, São Paulo - SP, 04743-020",
+        hours: "Seg–Sex 08h–18h • Sáb 08h–17h",
+        logisticsNote: "Acesso rápido do Grajaú via CPTM Linha 9 (Estação Santo Amaro) ou ônibus até o Largo Treze (~25–30 min).",
+        moqUnits: 1,
+        moqLabel: "1 peça (venda avulsa sem pedido mínimo)",
+        priceRange: "R$ 18,90 – R$ 32,90 / un.",
+        technicalQuality: "Camisetas lisas em 100% algodão e linhas sintéticas do P ao GG3 à pronta entrega na Zona Sul — ideal para comprar 1 a 3 peças de protótipo/piloto sem ir ao Brás.",
+        rating: 4.4,
+        reviews: 1463,
+        praise: "Praticidade para quem mora na Zona Sul, horário amplo aos sábados e venda unitária imediata.",
+        attention: "Grande parte do mix da loja é voltado a poliéster/sublimação; peça especificamente a linha 100% algodão 30.1 no balcão.",
+        phone: "(11) 5523-1574",
+        site: "https://www.imperiodasublimacao.com.br/camisetas",
+        mapsQuery: "Império da Sublimação Rua Promotor Gabriel Nettuzzi Perez 375 Santo Amaro São Paulo SP",
+        featured: "APOIO PILOTO ZONA SUL"
+      },
+      {
+        id: "digital-seven-cv-confeccoes",
+        name: "Digital Seven / CV Confecções",
+        category: "camisetas",
+        regionGroup: "bras_centro",
+        neighborhood: "Mooca (Eixo Brás)",
+        distanceKm: 23.8,
+        distanceLabel: "23,8 km do Grajaú",
+        address: "Rua Olímpio Portugal, 242A - Mooca, São Paulo - SP, 03112-010",
+        hours: "Seg–Sex 08h–16h15",
+        logisticsNote: "Próxima à Estação Bresser-Mooca (Linha 3-Vermelha), fácil extensão de 8 minutos a partir do polo da Rua Bresser.",
+        moqUnits: 10,
+        moqLabel: "10 peças (direto da fábrica)",
+        priceRange: "R$ 23,90 – R$ 34,90 / un.",
+        technicalQuality: "Fábrica própria de camisetas básicas em algodão 30.1 com maquinário eletrônico de corte e costura limpa para revenda e personalização.",
+        rating: 5.0,
+        reviews: 59,
+        praise: "Atendimento consultivo direto com fabricante, padronização das medidas e pontualidade.",
+        attention: "Encerra expediente cedo (16h15) e não abre aos sábados; agendar retirada previamente por WhatsApp.",
+        phone: "(11) 99447-8325",
+        site: "https://www.digitalseven.com.br/fabrica-camisetas-basicas",
+        mapsQuery: "Digital Seven Rua Olímpio Portugal 242 Mooca São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "lima-goncalves-atacado",
+        name: "Grupo Lima Gonçalves Atacado",
+        category: "camisetas",
+        regionGroup: "online_sp",
+        neighborhood: "Online • Despacho Rápido SP",
+        distanceKm: 0.1,
+        distanceLabel: "Compra Online • Entrega Grajaú",
+        address: "Atacado Digital SP (grupolimagoncalves.com.br) — Entrega via Sedex/Transportadora no Grajaú",
+        hours: "Pedido Online 24h • Expedição Seg–Sex 08h–18h",
+        logisticsNote: "Compra direta pelo celular no Grajaú com entrega em domicílio (elimina deslocamento presencial para lotes pequenos de teste).",
+        moqUnits: 4,
+        moqLabel: "R$ 100,00 no carrinho (~3 a 4 camisetas)",
+        priceRange: "R$ 28,90 – R$ 33,90 / un.",
+        technicalQuality: "Camiseta Básica Lisa 100% Algodão Fio 30.1 Penteado desenvolvida para estamparia DTF e Silk Screen, nas cores-chave Preto, Off-White, Cáqui e Marinho (P ao GG).",
+        rating: 4.7,
+        reviews: 95,
+        praise: "Baixíssimo ticket mínimo (R$ 100) aceitando CPF, malha penteada honesta e grade aberta por cor/tamanho.",
+        attention: "Estoque de cores muito procuradas (como Off-White M e G) gira rápido; somar o frete ao simular custo unitário.",
+        phone: "",
+        site: "https://grupolimagoncalves.com.br/produtos/camiseta-basica-lisa-algodao-30-1-penteado/",
+        mapsQuery: "Grupo Lima Gonçalves Atacado Camisetas São Paulo",
+        featured: "MENOR TICKET ONLINE"
+      },
+      {
+        id: "global-mix-camisetas",
+        name: "Global Mix Fabricante de Camisetas",
+        category: "camisetas",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 23.5,
+        distanceLabel: "23,5 km do Grajaú",
+        address: "Rua Bresser, 725 - Brás, São Paulo - SP, 03017-000",
+        hours: "Seg–Sex 07h–16h40 • Sáb 08h–13h30",
+        logisticsNote: "No meio do quarteirão principal da Rua Bresser, entre Índice Malhas e Ponto da Estampa.",
+        moqUnits: 10,
+        moqLabel: "10 peças (atacado balcão)",
+        priceRange: "R$ 16,50 – R$ 25,90 / un.",
+        technicalQuality: "Fabricante de alto volume focado em camisetas básicas/promocionais em algodão 30.1 padrão; útil para comprar peças baratas de calibração de prensa.",
+        rating: 3.8,
+        reviews: 221,
+        praise: "Preço de entrada agressivo e abertura às 07h da manhã.",
+        attention: "Nota 3.8 reflete relatos de atendimento apressado e variação em peças promocionais; para venda principal da SGL, priorize linha 30.1 penteada superior.",
+        phone: "(11) 2066-0066",
+        site: "https://globalmixx.com.br",
+        mapsQuery: "Global Mix Fabricante de Camisetas Rua Bresser 725 Brás São Paulo SP",
+        featured: ""
+      },
+
+      /* ============ PILAR 2: ESTAMPARIA E PERSONALIZAÇÃO ============ */
+      {
+        id: "ponto-da-estampa-bras",
+        name: "Ponto da Estampa",
+        category: "estamparia",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 23.5,
+        distanceLabel: "23,5 km do Grajaú",
+        address: "Rua Bresser, 754, Sala 2 - Brás, São Paulo - SP, 03017-000",
+        hours: "Seg–Sex 08h–18h • Sáb 08h–13h",
+        logisticsNote: "Localizado a 2 minutos a pé das lojas de blanks da Rua Bresser: compre as camisetas lisas e já saia com elas estampadas no mesmo turno.",
+        moqUnits: 1,
+        moqLabel: "1 metro de DTF (57×100cm • cabem 6 a 12 artes)",
+        priceRange: "R$ 49,99 / metro DTF (+ R$ 3,50–5,00 aplicação prensa)",
+        technicalQuality: "Impressão DTF têxtil de alta resolução (boca 57cm) com cura uniforme de poliamida + serviço de aplicação em prensa térmica profissional para peito, costas e etiqueta interna de gola.",
+        rating: 5.0,
+        reviews: 42,
+        praise: "Aprovando o arquivo PNG até 12h via WhatsApp, imprimem no mesmo dia e já prensam nas peças compradas na rua.",
+        attention: "Levar arquivo já montado em 57×100cm a 300 DPI com fundo transparente para não depender de fila de arte final.",
+        phone: "(11) 93023-6610",
+        site: "https://pontodaestampa.com.br",
+        mapsQuery: "Ponto da Estampa Rua Bresser 754 Brás São Paulo SP",
+        featured: "RECOMENDADO DROP 01"
+      },
+      {
+        id: "ponto-do-dtf-bras",
+        name: "Ponto do DTF",
+        category: "estamparia",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 23.4,
+        distanceLabel: "23,4 km do Grajaú",
+        address: "Rua Bresser, 895 - Brás, São Paulo - SP, 03017-000",
+        hours: "Seg–Sex 08h30–17h30 • Sáb 08h30–13h30",
+        logisticsNote: "A 140 metros do Ponto da Estampa na mesma Rua Bresser — backup imediato sem sair do roteiro.",
+        moqUnits: 1,
+        moqLabel: "1 metro linear de filme DTF",
+        priceRange: "R$ 48,00 – R$ 55,00 / metro",
+        technicalQuality: "Bureau dedicado a impressão DTF têxtil com tinta branca de alta cobertura sobre malha preta e pó TPU elástico que não racha ao esticar.",
+        rating: 4.8,
+        reviews: 105,
+        praise: "Cores vibrantes, recorte limpo sem halo branco nas bordas e rapidez na retirada.",
+        attention: "Foco principal é venda do filme impresso por metro; confirme disponibilidade da prensa caso não vá aplicar na Zona Sul.",
+        phone: "(11) 95596-1646",
+        site: "https://pontododtf.com.br",
+        mapsQuery: "Ponto do DTF Rua Bresser 895 Brás São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "total-estampas-bom-retiro",
+        name: "Total Estampas",
+        category: "estamparia",
+        regionGroup: "bras_centro",
+        neighborhood: "Bom Retiro",
+        distanceKm: 23.1,
+        distanceLabel: "23,1 km do Grajaú",
+        address: "Rua dos Italianos, 805 - Bom Retiro, São Paulo - SP, 01131-000",
+        hours: "Seg–Sex 08h15–18h",
+        logisticsNote: "CPTM Linha 9 → integração até Estação Luz / Tiradentes + caminhada no polo confeccionista do Bom Retiro.",
+        moqUnits: 10,
+        moqLabel: "10 peças (DTF / Digital) • 30 peças (Silk Screen)",
+        priceRange: "R$ 9,50 – R$ 18,50 / peça estampada",
+        technicalQuality: "Estamparia completa de padrão confeccionista no Bom Retiro: DTF, impressão digital direta (DTG) de toque macio no algodão e serigrafia.",
+        rating: 4.7,
+        reviews: 348,
+        praise: "Padrão técnico de marcas de shopping, ótimo controle de registro de cores e revisão de peças.",
+        attention: "Não funciona aos sábados e trabalha com prazo de produção agendado (não é balcão expresso de esperar na hora).",
+        phone: "(11) 3361-9207",
+        site: "https://www.totalestampas.com.br",
+        mapsQuery: "Total Estampas Rua dos Italianos 805 Bom Retiro São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "stampinny-centro",
+        name: "Stampinny Estamparia (Galeria do Rock)",
+        category: "estamparia",
+        regionGroup: "bras_centro",
+        neighborhood: "Centro / República",
+        distanceKm: 21.7,
+        distanceLabel: "21,7 km do Grajaú",
+        address: "Av. São João, 439, 3º Andar, Sala 430 - Centro Histórico, São Paulo - SP, 01035-000",
+        hours: "Seg–Sex 10h–18h • Sáb 10h–14h",
+        logisticsNote: "Acesso fácil via Linha 9 → Linha 4-Amarela (Estação República/São Bento) no coração do Centro.",
+        moqUnits: 1,
+        moqLabel: "1 unidade ou DTF por metro",
+        priceRange: "R$ 55,00 / metro DTF ou R$ 12–22 / aplicação",
+        technicalQuality: "Especialista em estamparia de camisetas autorais com DTF têxtil, silk screen e transfer de alta definição em algodão escuro.",
+        rating: 4.8,
+        reviews: 188,
+        praise: "Domínio técnico em artes complexas/streetwear e atendimento aberto a marcas independentes iniciantes.",
+        attention: "Abre apenas às 10h (mais tarde que o Brás); ideal para a parte da tarde ou sábado pela manhã.",
+        phone: "(11) 3224-8364",
+        site: "https://www.stampinny.com.br",
+        mapsQuery: "Stampinny Estamparia Avenida São João 439 Sala 430 São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "js-estamparia-santo-amaro",
+        name: "JS Estamparia",
+        category: "estamparia",
+        regionGroup: "zona_sul",
+        neighborhood: "Santo Amaro",
+        distanceKm: 8.8,
+        distanceLabel: "8,8 km do Grajaú",
+        address: "Rua Isabel Schmidt, 270, Loja 8 - Santo Amaro, São Paulo - SP, 04743-030",
+        hours: "Seg–Sex 09h–19h • Sáb 09h–17h",
+        logisticsNote: "A 20–25 min do Grajaú (próxima à Estação Adolfo Pinheiro / Largo Treze), com horário estendido até 19h.",
+        moqUnits: 5,
+        moqLabel: "5 a 10 peças (consultar arte no WhatsApp)",
+        priceRange: "R$ 10,00 – R$ 20,00 / peça",
+        technicalQuality: "Estamparia referência em Santo Amaro para personalização de camisetas em algodão via DTF e serigrafia com acabamento limpo.",
+        rating: 5.0,
+        reviews: 421,
+        praise: "Nota máxima sustentada em mais de 420 avaliações: capricho na aplicação, pontualidade rigorosa e atendimento próximo.",
+        attention: "Orçar antes caso leve seus próprios blanks comprados no Brás para confirmar valor apenas da mão de obra + filme.",
+        phone: "(11) 98756-3837",
+        site: "",
+        mapsQuery: "JS Estamparia Rua Isabel Schmidt 270 Santo Amaro São Paulo SP",
+        featured: "DESTAQUE ZONA SUL"
+      },
+      {
+        id: "grn-estamparia-santo-amaro",
+        name: "GRN Estamparia",
+        category: "estamparia",
+        regionGroup: "zona_sul",
+        neighborhood: "Santo Amaro",
+        distanceKm: 8.6,
+        distanceLabel: "8,6 km do Grajaú",
+        address: "Rua Desembargador Bandeira de Mello, 367 - Santo Amaro, São Paulo - SP, 04743-000",
+        hours: "Seg–Sex 09h–18h30 • Sáb 09h–17h",
+        logisticsNote: "Centro comercial de Santo Amaro, fácil acesso por trem (Linha 9) ou corredor de ônibus vindo do Grajaú.",
+        moqUnits: 1,
+        moqLabel: "1 unidade (sem pedido mínimo)",
+        priceRange: "R$ 15,00 – R$ 28,00 / estampa (baixo volume)",
+        technicalQuality: "Personalização sob demanda em DTF e silk a partir de peça única, permitindo produzir 1 amostra fotográfica perfeita para pré-venda da SGL.",
+        rating: 4.8,
+        reviews: 259,
+        praise: "Aceita tiragem unitária, possui estacionamento gratuito e cumpre o prazo combinado.",
+        attention: "Prazo padrão em torno de 5 dias úteis; não é serviço de prensagem instantânea na hora.",
+        phone: "(11) 2364-0004",
+        site: "https://grnestamparia.com.br",
+        mapsQuery: "GRN Estamparia Rua Desembargador Bandeira de Mello 367 Santo Amaro São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "silk-screen-kato",
+        name: "Silk Screen Kato — Serigrafia Artesanal",
+        category: "estamparia",
+        regionGroup: "zona_sul",
+        neighborhood: "Santo Amaro",
+        distanceKm: 9.3,
+        distanceLabel: "9,3 km do Grajaú",
+        address: "Rua Alfredo André, 121 - Santo Amaro, São Paulo - SP, 04747-010",
+        hours: "Seg–Sex 11h–13h e 14h–17h",
+        logisticsNote: "Localizada em Santo Amaro (~25 min do Grajaú); visitas presenciais dentro da janela comercial das 11h às 17h.",
+        moqUnits: 30,
+        moqLabel: "25 a 30 peças por estampa",
+        priceRange: "R$ 8,50 – R$ 14,00 / un. (+ tela ~R$ 70/cor)",
+        technicalQuality: "Oficina especializada em Silk Screen manual de alta precisão (tintas base d'água e plastisol fosco), entregando toque zero impossível no transfer comum.",
+        rating: 4.6,
+        reviews: 74,
+        praise: "Qualidade artesanal de serigrafia pura para marcas que valorizam toque tradicional no algodão.",
+        attention: "Janela de atendimento reduzida e custo de gravação de matriz inviabilizam lotes abaixo de 25 peças; guardar para escala.",
+        phone: "(11) 5687-3030",
+        site: "https://silkscreenkato.com",
+        mapsQuery: "Silk Screen Kato Rua Alfredo André 121 Santo Amaro São Paulo SP",
+        featured: "IDEAL P/ ESCALA SILK"
+      },
+      {
+        id: "estamparia-hk-grajau",
+        name: "Estamparia HK",
+        category: "estamparia",
+        regionGroup: "zona_sul",
+        neighborhood: "Grajaú / Pq. Res. Cocaia",
+        distanceKm: 3.4,
+        distanceLabel: "3,4 km do Grajaú",
+        address: "Rua Demas Zitto, 111A - Parque Residencial Cocaia (Grajaú), São Paulo - SP, 04849-120",
+        hours: "Seg–Sex 09h30–18h",
+        logisticsNote: "Dentro do próprio distrito do Grajaú (10 min de deslocamento local, custo zero de trem/metrô).",
+        moqUnits: 1,
+        moqLabel: "1 peça (pilotos e lotes enxutos)",
+        priceRange: "R$ 12,00 – R$ 24,00 / peça",
+        technicalQuality: "Aplicação local para testes rápidos de posicionamento, validação de amostras piloto e prensagem de pequenos lotes perto da base operacional.",
+        rating: 5.0,
+        reviews: 13,
+        praise: "Atendimento atencioso no próprio bairro e economia imediata de deslocamento para prototipagem.",
+        attention: "Estrutura de porte local; para impressão de metros corridos de DTF a preço atacadista (R$ 49,99/m), comprar o filme no Brás.",
+        phone: "(11) 98361-7080",
+        site: "",
+        mapsQuery: "Estamparia HK Rua Demas Zitto 111A Parque Residencial Cocaia São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "aer-custom-grajau",
+        name: "AER Custom Estamparia",
+        category: "estamparia",
+        regionGroup: "zona_sul",
+        neighborhood: "Parque Grajaú",
+        distanceKm: 2.5,
+        distanceLabel: "2,5 km do Grajaú",
+        address: "Rua Sábino Romariz, 3 - Parque Grajaú, São Paulo - SP, 04843-340",
+        hours: "Seg–Sex 09h–19h",
+        logisticsNote: "Acesso local imediato dentro do Parque Grajaú.",
+        moqUnits: 1,
+        moqLabel: "1 peça (amostras e pequenos pedidos)",
+        priceRange: "R$ 14,00 – R$ 26,00 / peça",
+        technicalQuality: "Personalização têxtil sob medida para validação de tamanho de estampa no corpo antes de rodar o lote definitivo.",
+        rating: 5.0,
+        reviews: 10,
+        praise: "Proximidade máxima da base da SGL e horário até as 19h.",
+        attention: "Negociar valor diferenciado caso forneça a camiseta lisa e o filme DTF já impresso apenas para batida de prensa.",
+        phone: "(11) 94983-4249",
+        site: "",
+        mapsQuery: "AER Custom Estamparia Rua Sábino Romariz 3 Parque Grajaú São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "stampart-rio-bonito",
+        name: "STAMPART Estamparia",
+        category: "estamparia",
+        regionGroup: "zona_sul",
+        neighborhood: "Rio Bonito / Interlagos",
+        distanceKm: 1.7,
+        distanceLabel: "1,7 km do Grajaú",
+        address: "Rua Frederico René de Jaegher, 2890 - Rio Bonito, São Paulo - SP, 04826-000",
+        hours: "Seg–Sex 08h–19h",
+        logisticsNote: "Na saída imediata do Grajaú sentido Interlagos/Socorro (5 a 8 minutos da Estação Primavera-Interlagos / Grajaú).",
+        moqUnits: 5,
+        moqLabel: "5 peças (pequenos lotes locais)",
+        priceRange: "R$ 12,00 – R$ 22,00 / peça",
+        technicalQuality: "Estamparia regional com estacionamento fácil e atendimento a pequenas confecções e projetos independentes da Zona Sul.",
+        rating: 4.5,
+        reviews: 15,
+        praise: "Localização estratégica na saída do Grajaú e amplo horário das 08h às 19h.",
+        attention: "Pedir amostra física de toque e resistência à lavagem antes de fechar tiragem completa.",
+        phone: "(11) 95340-0817",
+        site: "",
+        mapsQuery: "STAMPART Estamparia Rua Frederico René de Jaegher 2890 Rio Bonito São Paulo SP",
+        featured: ""
+      },
+
+      /* ================= PILAR 3: TAGS PERSONALIZADAS ================= */
+      {
+        id: "tag-id-solutions",
+        name: "Tag-iD Solutions",
+        category: "tags",
+        regionGroup: "zona_sul",
+        neighborhood: "Santo Amaro",
+        distanceKm: 10.7,
+        distanceLabel: "10,7 km do Grajaú",
+        address: "Rua Antônio das Chagas, 77 - Chácara Santo Antônio / Santo Amaro, São Paulo - SP, 04714-000",
+        hours: "Seg–Sex 09h–18h",
+        logisticsNote: "Acesso direto pela Linha 9-Esmeralda (Estação Granja Julieta / Santo Amaro, ~25 min saindo da Estação Grajaú).",
+        moqUnits: 100,
+        moqLabel: "100 unidades",
+        priceRange: "R$ 85,00 – R$ 145,00 (lote 100 a 250 un.)",
+        technicalQuality: "Especialista dedicada a tags e soluções de identificação corporativa/moda em Couché 300g, Papel Supremo e Kraft estruturado com furação limpa.",
+        rating: 5.0,
+        reviews: 115,
+        praise: "Acabamento de corte preciso, papel encorpado que não enverga e atendimento técnico impecável na Zona Sul.",
+        attention: "Fechada aos sábados; enviar arte vetorizada (PDF/X-1a em CMYK) para agilizar aprovação.",
+        phone: "(11) 97501-3800",
+        site: "https://tag-id.com.br",
+        mapsQuery: "Tag-iD Solutions Rua Antônio das Chagas 77 Santo Amaro São Paulo SP",
+        featured: "ESPECIALISTA EM TAGS ZS"
+      },
+      {
+        id: "playgrafica-vila-cruzeiro",
+        name: "PlayGráfica Express",
+        category: "tags",
+        regionGroup: "zona_sul",
+        neighborhood: "Vila Cruzeiro / Santo Amaro",
+        distanceKm: 10.0,
+        distanceLabel: "10,0 km do Grajaú",
+        address: "Av. João Carlos da Silva Borges, 489 - Vila Cruzeiro, São Paulo - SP, 04726-000",
+        hours: "Seg–Sex 08h–19h",
+        logisticsNote: "Região de Santo Amaro / João Dias (~25–30 min do Grajaú), podendo retirar pessoalmente ou receber via motoboy barato na Zona Sul.",
+        moqUnits: 100,
+        moqLabel: "100 unidades (hang tags 5×9cm ou 4×8cm)",
+        priceRange: "R$ 75,00 – R$ 132,00 (100 a 250 un.)",
+        technicalQuality: "Impressão digital frente e verso (4×4 cores) em Couché 300g com laminação fosca BOPP (estética minimalista executiva) ou Kraft 280g + furo 3mm.",
+        rating: 4.9,
+        reviews: 350,
+        praise: "Equipe elogiada pela paciência na revisão de arquivos, fidelidade de preto profundo e entrega rápida no prazo.",
+        attention: "No preto chapado (identidade SGL), peça laminação fosca para evitar marcas de dedo e descascado nas bordas do corte.",
+        phone: "(11) 99847-8307",
+        site: "https://playgraficaexpress.com.br",
+        mapsQuery: "PlayGráfica Avenida João Carlos da Silva Borges 489 Vila Cruzeiro São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "printi-retirada-sp",
+        name: "Printi (Online c/ Retirada Zona Sul SP)",
+        category: "tags",
+        regionGroup: "online_sp",
+        neighborhood: "Online • Balcões Zona Sul / SP",
+        distanceKm: 4.5,
+        distanceLabel: "Retirada Pontos Parceiros ZS",
+        address: "Pedido Digital (printi.com.br) — Balcões de Retirada em Santo Amaro, Interlagos e entrega no Grajaú",
+        hours: "Plataforma 24h • Retirada conforme ponto comercial",
+        logisticsNote: "Orçamento instantâneo na tela com gabarito oficial para download e retirada econômica perto de casa.",
+        moqUnits: 100,
+        moqLabel: "100 unidades (Tag Personalizada)",
+        priceRange: "R$ 40,01 – R$ 96,00 (100 a 250 tags Couché/Kraft/Supremo)",
+        technicalQuality: "Parque gráfico industrial: Tags em Couché 300g, Kraft 240g, Supremo 300g ou Reciclato com laminação fosca/soft-touch, verniz localizado e furo padrão + adesivos redondos (250 un. ~R$ 32,99).",
+        rating: 4.5,
+        reviews: 1240,
+        praise: "Menor custo unitário em 100–250 unidades (~R$ 0,38–0,45/tag) com simulação exata de preço e prazo antes de pagar.",
+        attention: "Checagem automática rigorosa de sangria (3mm) e margem de segurança do furo; nunca escolha prazo 'super expresso' se puder pedir 5 dias úteis antes para economizar.",
+        phone: "",
+        site: "https://www.printi.com.br",
+        mapsQuery: "Printi Gráfica São Paulo SP",
+        featured: "MELHOR CUSTO 100 UN."
+      },
+      {
+        id: "grafica-santo-amaro",
+        name: "Gráfica Santo Amaro",
+        category: "tags",
+        regionGroup: "zona_sul",
+        neighborhood: "Santo Amaro",
+        distanceKm: 8.3,
+        distanceLabel: "8,3 km do Grajaú",
+        address: "Rua Gen. Roberto Alves de Carvalho Filho, 320, Sala 14 - Santo Amaro, São Paulo - SP, 04744-000",
+        hours: "Seg–Sex 09h–18h • Sáb 09h–13h",
+        logisticsNote: "Centro de Santo Amaro, fácil combinar na mesma ida à JS Estamparia ou Palácio das Sacolas.",
+        moqUnits: 50,
+        moqLabel: "50 a 100 unidades",
+        priceRange: "R$ 65,00 – R$ 125,00",
+        technicalQuality: "Gráfica rápida de tiragem curta para cartões/tags em Couché 300g, Papel Supremo e Kraft, ideal para emergências de pré-lançamento.",
+        rating: 4.9,
+        reviews: 67,
+        praise: "Abre aos sábados até 13h, atendimento direto sem burocracia e rapidez em lotes enxutos.",
+        attention: "Confirmar se o acabamento de furo 3mm já está incluso no orçamento ou se será entregue apenas refilado.",
+        phone: "(11) 2361-2422",
+        site: "",
+        mapsQuery: "Gráfica Santo Amaro Rua General Roberto Alves de Carvalho Filho 320 Santo Amaro São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "icla-etiquetas-bras",
+        name: "ICLA — Etiquetas, Tags e Aviamentos",
+        category: "tags",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 23.4,
+        distanceLabel: "23,4 km do Grajaú",
+        address: "Rua Casemiro de Abreu, 604, Sala 24 - Brás, São Paulo - SP, 03013-001",
+        hours: "Seg–Qui 07h30–17h15 • Sex 07h30–16h",
+        logisticsNote: "No polo confeccionista do Brás (próximo à R. Maria Marcolina / Oriente), encaixa na rota de 1 dia no Brás.",
+        moqUnits: 100,
+        moqLabel: "100 tags / 1 pacote de lacres cordão",
+        priceRange: "R$ 35,00 – R$ 140,00 (lacres, tags e aviamentos)",
+        technicalQuality: "Fornecedor completo de engenharia de acabamento têxtil: hang tags, lacres de cordão com trava plástica (preto/off-white que dispensam pistola tag pin) e etiquetas.",
+        rating: 4.3,
+        reviews: 48,
+        praise: "Resolve de uma vez tanto a tag quanto o cordão-lacre de padrão boutique que valoriza a camiseta.",
+        attention: "Fecha às 16h na sexta e não abre aos sábados; itens personalizados sob encomenda têm prazo maior que lacres de pronta entrega.",
+        phone: "(11) 2496-5806",
+        site: "https://icla.com.br",
+        mapsQuery: "ICLA Etiquetas Tags e Aviamentos Rua Casemiro de Abreu 604 Brás São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "etiquetaria-do-bras",
+        name: "Etiquetaria do Brás",
+        category: "tags",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 23.9,
+        distanceLabel: "23,9 km do Grajaú",
+        address: "Rua João Boemer, 505 - Brás, São Paulo - SP, 03018-000",
+        hours: "Seg–Sex 08h–17h",
+        logisticsNote: "Região comercial do Brás/Pari, fácil acesso a partir da Rua Bresser / Maria Marcolina.",
+        moqUnits: 100,
+        moqLabel: "100 un. (etiquetas composição pronta entrega / tags)",
+        priceRange: "R$ 22,00 – R$ 120,00",
+        technicalQuality: "Atua desde 2003 com tags de cartão, pinos plásticos, aplicadores e rolos/pacotes de etiqueta interna de composição (100% Algodão + instruções ABNT/Inmetro).",
+        rating: 4.4,
+        reviews: 39,
+        praise: "Solução barata à pronta entrega para etiquetas técnicas de tamanho e composição têxtil regulamentar.",
+        attention: "Para etiquetas tecidas/bordadas personalizadas o lote mínimo sobe; no Drop 01 prefira levar só os aviamentos/composição pronta.",
+        phone: "(11) 3938-1362",
+        site: "https://etiquetariadobras.online",
+        mapsQuery: "Etiquetaria do Brás Rua João Boemer 505 Brás São Paulo SP",
+        featured: ""
+      },
+
+      /* ======== PILAR 4: EMBALAGENS (ARMAZENAMENTO E ENVIO) ======== */
+      {
+        id: "ss-embalagens-bras",
+        name: "SS Embalagens",
+        category: "embalagens",
+        regionGroup: "bras_centro",
+        neighborhood: "Brás",
+        distanceKm: 22.9,
+        distanceLabel: "22,9 km do Grajaú",
+        address: "Rua Rodrigues dos Santos, 214 - Brás, São Paulo - SP, 03009-010",
+        hours: "Seg–Qui 07h–17h • Sex 07h–16h • Sáb 07h–13h",
+        logisticsNote: "Rua clássica das embalagens no Brás — parada final perfeita após sair da Rua Bresser antes de embarcar de volta ao Grajaú.",
+        moqUnits: 50,
+        moqLabel: "1 pacote (50 ou 100 unidades)",
+        priceRange: "Zip Fosco R$ 1,25–1,90/un. • Env. Segurança R$ 0,45–0,75/un.",
+        technicalQuality: "Portfólio completo para marcas de camisetas: Saco Zip Lock Fosco/EVA (30×40 e 35×45cm), saco PP adesivado, envelope coextrusado inviolável p/ Correios e travas de tag.",
+        rating: 4.4,
+        reviews: 216,
+        praise: "Concentra armazenamento (Zip Fosco) e envio (Envelope Segurança) na mesma nota com preço real de atacado.",
+        attention: "Corredor intenso pela manhã; tenha em mãos a medida exata da camiseta dobrada (padrão ideal: 30×40cm).",
+        phone: "(11) 95126-3699",
+        site: "https://ssembalagens.com.br",
+        mapsQuery: "SS Embalagens Rua Rodrigues dos Santos 214 Brás São Paulo SP",
+        featured: "KIT COMPLETO NO BRÁS"
+      },
+      {
+        id: "samplastic-jurubatuba",
+        name: "SAMPLASTIC — Casa da Embalagem",
+        category: "embalagens",
+        regionGroup: "zona_sul",
+        neighborhood: "Jurubatuba / Interlagos",
+        distanceKm: 7.4,
+        distanceLabel: "7,4 km do Grajaú",
+        address: "Rua Cristalino Rolim de Freitas, 83 - Jurubatuba, São Paulo - SP, 04688-050",
+        hours: "Seg–Sex 07h45–17h30 • Sáb 08h–13h",
+        logisticsNote: "Apenas 3 estações da Linha 9-Esmeralda saindo do Grajaú (descer em Jurubatuba) ou 18 min pela Av. Interlagos / Sen. Teotônio Vilela.",
+        moqUnits: 50,
+        moqLabel: "1 pacote (50 a 100 un. varejo/atacado)",
+        priceRange: "R$ 18,00 – R$ 68,00 / pacote",
+        technicalQuality: "Distribuidora tradicional da Zona Sul com sacos PP transparentes de alto brilho, sacos adesivados, bobinas, fitas acrílicas largas e envelopes plásticos de postagem.",
+        rating: 4.8,
+        reviews: 198,
+        praise: "Melhor fornecedor de embalagens próximo ao Grajaú, loja organizada, estacionamento próprio e atendimento rápido.",
+        attention: "Para Saco Zip Lock EVA Fosco específico de streetwear, consulte estoque por telefone antes — sacos PP e envelopes têm sempre.",
+        phone: "(11) 5686-6922",
+        site: "https://samplastic.com.br",
+        mapsQuery: "SAMPLASTIC Casa da Embalagem Rua Cristalino Rolim de Freitas 83 Jurubatuba São Paulo SP",
+        featured: "MAIS PRÓXIMA DO GRAJAÚ"
+      },
+      {
+        id: "malhaplast-bom-retiro",
+        name: "Malhaplast Embalagens",
+        category: "embalagens",
+        regionGroup: "bras_centro",
+        neighborhood: "Bom Retiro",
+        distanceKm: 22.8,
+        distanceLabel: "22,8 km do Grajaú",
+        address: "Rua Ribeiro de Lima, 522 - Bom Retiro, São Paulo - SP, 01122-000",
+        hours: "Seg–Sex 08h30–16h45",
+        logisticsNote: "A 400m da Estação Luz / Tiradentes, ideal se combinar visita à Total Estampas ou confecções do Bom Retiro.",
+        moqUnits: 50,
+        moqLabel: "1 pacote / cento",
+        priceRange: "R$ 32,00 – R$ 95,00 / pacote",
+        technicalQuality: "Especialista em suprimentos para confecções de moda: Saco Zip Lock trilho seguro, envelope de segurança e-commerce, sacos PP virgens e rolo de etiqueta 10×15cm.",
+        rating: 4.9,
+        reviews: 120,
+        praise: "Plástico virgem sem cheiro, solda lateral resistente que não estoura ao vestir a camiseta dobrada e atendimento técnico.",
+        attention: "Não abre aos sábados e encerra às 16h30–16h45 nos dias úteis.",
+        phone: "(11) 3473-9953",
+        site: "https://malhaplast.com.br",
+        mapsQuery: "Malhaplast Embalagens Rua Ribeiro de Lima 522 Bom Retiro São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "palacio-das-sacolas-santo-amaro",
+        name: "Palácio das Sacolas",
+        category: "embalagens",
+        regionGroup: "zona_sul",
+        neighborhood: "Santo Amaro",
+        distanceKm: 8.4,
+        distanceLabel: "8,4 km do Grajaú",
+        address: "Rua Senador Fláquer, 289 - Santo Amaro, São Paulo - SP, 04744-030",
+        hours: "Seg–Sex 08h–17h • Sáb 09h–14h",
+        logisticsNote: "Região central do Largo Treze (Santo Amaro), a poucos minutos a pé das gráficas e estamparias locais.",
+        moqUnits: 50,
+        moqLabel: "1 pacote (50 a 100 unidades)",
+        priceRange: "R$ 22,00 – R$ 78,00 / pacote",
+        technicalQuality: "Focada em embalagens de vestuário: sacos internos para camisetas e sacolas estruturadas (alça fita / boca vazada preta ou branca) para entregas em mãos na Zona Sul.",
+        rating: 4.6,
+        reviews: 158,
+        praise: "Ótima variedade de tamanhos e cores sóbrias (preto, branco, kraft) que combinam com a estética limpa da SGL.",
+        attention: "Sábados próximos ao meio-dia costumam ter fila no caixa.",
+        phone: "(11) 5521-3007",
+        site: "https://palaciodassacolas.com",
+        mapsQuery: "Palácio das Sacolas Rua Senador Fláquer 289 Santo Amaro São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "matsumoto-25-de-marco",
+        name: "Matsumoto — Polo 25 de Março",
+        category: "embalagens",
+        regionGroup: "bras_centro",
+        neighborhood: "25 de Março / Centro",
+        distanceKm: 21.9,
+        distanceLabel: "21,9 km do Grajaú",
+        address: "Rua Barão de Duprat, 39 - Centro Histórico (25 de Março), São Paulo - SP, 01023-001",
+        hours: "Seg–Sex 08h–18h • Sáb 08h–15h",
+        logisticsNote: "Ao lado da Estação São Bento (Metrô Linha 1) / Terminal Parque Dom Pedro II.",
+        moqUnits: 50,
+        moqLabel: "1 pacote (desconto progressivo atacado)",
+        priceRange: "R$ 14,90 – R$ 58,00 / pacote",
+        technicalQuality: "Atacadista de alto giro na 25 de Março para sacos celofane/PP adesivados, folhas de papel seda (para envolver a camiseta antes do saco), fitas e sacolas kraft.",
+        rating: 4.5,
+        reviews: 1143,
+        praise: "Preços agressivos em papel seda, fitas adesivas e sacos plásticos transparentes com grande estoque.",
+        attention: "Loja grande de autosserviço sempre cheia; não é especializada em Zip Lock EVA têxtil (focar em seda, PP e apoio).",
+        phone: "(11) 3322-0166",
+        site: "https://www.lojasmatsumoto.com.br/atacado",
+        mapsQuery: "Matsumoto Rua Barão de Duprat 39 Centro São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "cheguei-embalagens-sp",
+        name: "Cheguei Embalagens (Online + Retirada SP)",
+        category: "embalagens",
+        regionGroup: "online_sp",
+        neighborhood: "Online • Retirada Brás / 25 de Março",
+        distanceKm: 22.1,
+        distanceLabel: "Envio Flex SP R$ 15 ou Retirada",
+        address: "Showroom R. do Bucolismo, 150 (Brás) e Ladeira Constituição, 54 (25 de Março) • chegueiembalagens.com.br",
+        hours: "Seg–Sex 08h–18h • Sáb 08h–14h (Online 24h)",
+        logisticsNote: "Compra online do Grajaú com retirada grátis em 48h úteis no Brás/Centro ou entrega Flex em SP Capital.",
+        moqUnits: 25,
+        moqLabel: "25 a 50 unidades",
+        priceRange: "R$ 0,55 – R$ 1,95 / un. (pacotes enxutos e-commerce)",
+        technicalQuality: "Especializada em e-commerce de moda: envelopes de segurança coextrusados, caixas Sedex automontáveis para kits de 2+ camisetas e sacolas.",
+        rating: 4.6,
+        reviews: 56,
+        praise: "Facilidade de comprar lotes pequenos (25–50 un.) pelo site sem empatar capital em milheiros.",
+        attention: "Para retirada presencial de pedido online, aguardar aviso de separação (até 48h úteis) e levar documento com foto.",
+        phone: "(11) 3322-0796",
+        site: "https://www.chegueiembalagens.com.br",
+        mapsQuery: "Cheguei Embalagens Rua do Bucolismo 150 Brás São Paulo SP",
+        featured: ""
+      },
+
+      /* ============ PILAR 5: LOGÍSTICA E ENTREGAS (BASE GRAJAÚ) ============ */
+      {
+        id: "melhor-envio-pegaki-zs",
+        name: "Melhor Envio + Pontos Parceiros Zona Sul",
+        category: "logistica",
+        regionGroup: "online_sp",
+        neighborhood: "Online • Postagem Interlagos / Santo Amaro",
+        distanceKm: 1.8,
+        distanceLabel: "Pontos a 1,8–8,5 km do Grajaú",
+        address: "Plataforma melhorenvio.com.br • Pontos ZS: R. Frederico René de Jaegher (Rio Bonito/Interlagos) e Av. João Dias, 1907",
+        hours: "Emissão 24h • Postagem Seg–Sex 09h–18h",
+        logisticsNote: "Gere a etiqueta em casa no Grajaú com CPF + Declaração de Conteúdo e deixe os pacotes já lacrados sem fila.",
+        moqUnits: 1,
+        moqLabel: "1 envio (grátis, sem contrato nem mensalidade)",
+        priceRange: "R$ 9,90 – R$ 22,90 / frete SP e Sudeste (30% a 50% OFF)",
+        technicalQuality: "Integrador oficial Correios (Mini Envios, PAC, Sedex), Jadlog e Loggi. Reduz drasticamente o frete pago pelo cliente da SGL, aumentando conversão no Drop 01.",
+        rating: 4.6,
+        reviews: 1089,
+        praise: "Funciona com CPF no início da marca, rastreio automático e economia real frente ao preço de balcão dos Correios.",
+        attention: "Respeitar peso/medidas declarados (1 camiseta no envelope ~260g, 28×22×3cm) e horário de corte diário do ponto parceiro.",
+        phone: "",
+        site: "https://melhorenvio.com.br",
+        mapsQuery: "Ponto Parceiro Melhor Envio Interlagos Santo Amaro São Paulo SP",
+        featured: "PADRÃO E-COMMERCE SGL"
+      },
+      {
+        id: "correios-agf-parque-brasil-grajau",
+        name: "Correios — AGF Parque Brasil (Eixo Grajaú)",
+        category: "logistica",
+        regionGroup: "zona_sul",
+        neighborhood: "Parque Brasil / Grajaú",
+        distanceKm: 2.1,
+        distanceLabel: "2,1 km da Estação Grajaú",
+        address: "Av. Dona Belmira Marin, 1212 - Parque Brasil (Grajaú), São Paulo - SP, 04846-971",
+        hours: "Seg–Sex 09h–17h",
+        logisticsNote: "Na principal artéria comercial do Grajaú (Av. Dona Belmira Marin), despacho em minutos saindo da base operacional.",
+        moqUnits: 1,
+        moqLabel: "1 pacote",
+        priceRange: "Postagem gratuita c/ pré-etiqueta (ou tarifa balcão)",
+        technicalQuality: "Agência franqueada estratégica no Grajaú para despacho diário de pacotes PAC, Sedex e Mini Envios já etiquetados.",
+        rating: 4.2,
+        reviews: 84,
+        praise: "Proximidade imbatível para quem opera no Grajaú, evitando deslocar até Santo Amaro só para postar vendas.",
+        attention: "Evitar horário das 16h às 17h (pico de fechamento); leve a Declaração de Conteúdo já dobrada e afixada por fora do envelope.",
+        phone: "",
+        site: "https://www.correios.com.br",
+        mapsQuery: "Agência dos Correios Avenida Dona Belmira Marin 1212 Parque Brasil Grajaú São Paulo SP",
+        featured: "DESPACHO LOCAL GRAJAÚ"
+      },
+      {
+        id: "correios-agf-senador-teotonio",
+        name: "Correios — AGF Senador Teotônio (Cidade Dutra)",
+        category: "logistica",
+        regionGroup: "zona_sul",
+        neighborhood: "Cidade Dutra",
+        distanceKm: 4.2,
+        distanceLabel: "4,2 km do Grajaú",
+        address: "Rua Nossa Senhora do Outeiro, 623 (Eixo Av. Sen. Teotônio Vilela) - Cidade Dutra, São Paulo - SP, 04801-970",
+        hours: "Seg–Sex 09h–17h",
+        logisticsNote: "Corredor Teotônio Vilela sentido Interlagos, a 10–12 minutos do Grajaú.",
+        moqUnits: 1,
+        moqLabel: "1 pacote",
+        priceRange: "Postagem pré-paga digital ou Sedex / Sedex Hoje",
+        technicalQuality: "Agência franqueada ampla e preparada para fluxo de pequenos e-commerces da Zona Sul, habilitada para modalidades expressas em SP.",
+        rating: 4.3,
+        reviews: 92,
+        praise: "Bom atendimento para postagem em lote (10 a 20 pacotes de dia de lançamento de drop).",
+        attention: "Fechada aos sábados; programe os despachos de fim de semana para segunda-feira às 09h30.",
+        phone: "",
+        site: "https://www.correios.com.br",
+        mapsQuery: "Correios AGF Senador Teotônio Rua Nossa Senhora do Outeiro 623 Cidade Dutra São Paulo SP",
+        featured: ""
+      },
+      {
+        id: "jadlog-vila-socorro",
+        name: "Jadlog — Unidade Vila Socorro / Santo Amaro",
+        category: "logistica",
+        regionGroup: "zona_sul",
+        neighborhood: "Vila Socorro / Santo Amaro",
+        distanceKm: 7.8,
+        distanceLabel: "7,8 km do Grajaú",
+        address: "Rua André de Leão, 56 - Vila Socorro, São Paulo - SP, 04762-030",
+        hours: "Seg–Sex 08h30–17h30",
+        logisticsNote: "Próxima à Estação Socorro (Linha 9-Esmeralda) e Largo Treze — fácil acesso vindo do Grajaú.",
+        moqUnits: 1,
+        moqLabel: "1 pacote",
+        priceRange: "R$ 10,26 – R$ 24,90 (etiqueta .Package / .Com)",
+        technicalQuality: "Base operacional Jadlog na Zona Sul para envio de encomendas rodoviárias/expressas para outros estados (RJ, MG, Sul e Interior SP) com seguro incluso.",
+        rating: 4.1,
+        reviews: 68,
+        praise: "Alternativa indispensável em greves/atrasos postais e fretes interestaduais muito competitivos para kits de 2–3 camisetas.",
+        attention: "Emitir sempre a etiqueta via Melhor Envio antes de ir ao balcão (cotação avulsa presencial sem integrador é mais cara).",
+        phone: "(11) 2361-7546",
+        site: "https://www.jadlog.com.br",
+        mapsQuery: "Jadlog Rua André de Leão 56 Vila Socorro São Paulo SP",
+        featured: ""
+      }
+    ];
+
+    const CATEGORY_LABELS = {
+      camisetas: "Camisetas Lisas",
+      estamparia: "Estamparia",
+      tags: "Tags",
+      embalagens: "Embalagens",
+      logistica: "Entregas/Logística"
+    };
+
+    const REGION_LABELS = {
+      zona_sul: "Zona Sul",
+      bras_centro: "Brás / Centro",
+      online_sp: "Online / Retirada SP"
+    };
+
+    /* ------------------------------------------------------------------------
+       2. ESTADO E RENDERIZAÇÃO DO DIRETÓRIO DE FORNECEDORES
+       ------------------------------------------------------------------------ */
+    let activeCat = "all";
+    let activeReg = "all";
+
+    function normalizeText(str) {
+      return (str || "")
+        .toString()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function updateCategoryCounts() {
+      const counts = { all: SUPPLIERS.length };
+      SUPPLIERS.forEach(s => {
+        counts[s.category] = (counts[s.category] || 0) + 1;
+      });
+      document.querySelectorAll("#category-pills .filter-pill").forEach(btn => {
+        const cat = btn.dataset.cat;
+        const baseName = cat === "all" ? "Todos" : CATEGORY_LABELS[cat];
+        btn.textContent = `${baseName} (${counts[cat] || 0})`;
+      });
+      const totalKpi = document.getElementById("kpi-total-suppliers");
+      if (totalKpi) totalKpi.textContent = `${SUPPLIERS.length} locais`;
+    }
+
+    function renderSuppliers() {
+      const searchEl = document.getElementById("supplier-search");
+      const sortEl = document.getElementById("supplier-sort");
+      const gridEl = document.getElementById("suppliers-grid");
+      const counterEl = document.getElementById("results-counter");
+      const clearBtn = document.getElementById("btn-clear-filters");
+
+      const query = normalizeText(searchEl ? searchEl.value.trim() : "");
+      const sortMode = sortEl ? sortEl.value : "rating_desc";
+
+      let list = SUPPLIERS.filter(item => {
+        const catOk = activeCat === "all" || item.category === activeCat;
+        const regOk = activeReg === "all" || item.regionGroup === activeReg;
+        if (!catOk || !regOk) return false;
+        if (!query) return true;
+
+        const haystack = normalizeText([
+          item.name,
+          CATEGORY_LABELS[item.category],
+          REGION_LABELS[item.regionGroup],
+          item.neighborhood,
+          item.address,
+          item.moqLabel,
+          item.priceRange,
+          item.technicalQuality,
+          item.praise,
+          item.attention,
+          item.logisticsNote
+        ].join(" "));
+        return haystack.includes(query);
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "moq_asc") {
+          if (a.moqUnits !== b.moqUnits) return a.moqUnits - b.moqUnits;
+          return b.rating - a.rating;
+        }
+        if (sortMode === "region_dist") {
+          const regOrder = { zona_sul: 1, online_sp: 2, bras_centro: 3 };
+          if (regOrder[a.regionGroup] !== regOrder[b.regionGroup]) {
+            return regOrder[a.regionGroup] - regOrder[b.regionGroup];
+          }
+          return a.distanceKm - b.distanceKm;
+        }
+        // Default: rating_desc
+        if (b.rating !== a.rating) return b.rating - a.rating;
+        return b.reviews - a.reviews;
+      });
+
+      const hasFilters = activeCat !== "all" || activeReg !== "all" || query.length > 0;
+      if (clearBtn) clearBtn.style.display = hasFilters ? "inline-flex" : "none";
+      if (counterEl) {
+        counterEl.innerHTML = `Exibindo <strong>${list.length}</strong> de ${SUPPLIERS.length} fornecedores mapeados`;
+      }
+
+      if (list.length === 0) {
+        gridEl.innerHTML = `
+          <div class="empty-state">
+            <p style="margin: 0 0 10px 0; font-weight: 700; color: var(--sgl-ink);">Nenhum estabelecimento encontrado para esta combinação.</p>
+            <p style="margin: 0 0 14px 0; font-size: 13px;">Tente remover termos específicos da busca ou alternar a região para "Todas".</p>
+            <button type="button" class="btn-secondary" onclick="resetDirectoryFilters()">Restaurar todos os fornecedores</button>
+          </div>
+        `;
+        return;
+      }
+
+      gridEl.innerHTML = list.map(s => {
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapsQuery)}`;
+        const secondaryAction = s.site
+          ? `<a href="${escapeHtml(s.site)}" target="_blank" rel="noopener noreferrer" class="btn-contact" title="Abrir site oficial">Site ↗</a>`
+          : (s.phone
+              ? `<a href="tel:${s.phone.replace(/\D/g, "")}" class="btn-contact" title="Ligar para ${escapeHtml(s.phone)}">${escapeHtml(s.phone)}</a>`
+              : "");
+
+        return `
+          <article class="supplier-card ${s.featured ? "supplier-card--featured" : ""}">
+            <div>
+              <div class="card-meta-top">
+                <div>
+                  <div class="cat-tag">${escapeHtml(CATEGORY_LABELS[s.category])}</div>
+                  <div class="loc-sub">${escapeHtml(s.neighborhood)} • ${escapeHtml(s.distanceLabel)}</div>
+                </div>
+                <div class="rating-pill" title="Nota média estimada e volume de avaliações">
+                  ★ ${s.rating.toFixed(1)} <span>(${s.reviews})</span>
+                </div>
+              </div>
+
+              <div class="supplier-name-wrap">
+                ${s.featured ? `<span class="supplier-flag">${escapeHtml(s.featured)}</span>` : ""}
+                <h3 class="supplier-name">${escapeHtml(s.name)}</h3>
+              </div>
+
+              <div class="commercial-strip">
+                <div>
+                  <div class="comm-item-label">Pedido Mínimo (MOQ)</div>
+                  <div class="comm-item-val">${escapeHtml(s.moqLabel)}</div>
+                </div>
+                <div>
+                  <div class="comm-item-label">Faixa Estimada (R$)</div>
+                  <div class="comm-item-val tabular">${escapeHtml(s.priceRange)}</div>
+                </div>
+              </div>
+
+              <div class="tech-spec-box">
+                <strong>Qualidade &amp; Diferenciais:</strong> ${escapeHtml(s.technicalQuality)}
+              </div>
+
+              <div class="meta-list">
+                <div class="meta-row">
+                  <span class="meta-key">End.</span>
+                  <span>${escapeHtml(s.address)}</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-key">Hor.</span>
+                  <span>${escapeHtml(s.hours)}</span>
+                </div>
+                ${s.phone ? `
+                <div class="meta-row">
+                  <span class="meta-key">Tel.</span>
+                  <span class="tabular">${escapeHtml(s.phone)}</span>
+                </div>` : ""}
+                <div class="meta-row">
+                  <span class="meta-key">Rota</span>
+                  <span>${escapeHtml(s.logisticsNote)}</span>
+                </div>
+              </div>
+
+              <div class="feedback-box">
+                <div class="fb-line">
+                  <span class="fb-tag fb-tag--pro">+ Elogios</span>
+                  <span>${escapeHtml(s.praise)}</span>
+                </div>
+                <div class="fb-line">
+                  <span class="fb-tag fb-tag--con">! Atenção</span>
+                  <span>${escapeHtml(s.attention)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-actions no-print">
+              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-maps">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Ver Fotos e Fachada no Maps</span>
+              </a>
+              ${secondaryAction}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setCategoryFilter(cat) {
+      activeCat = cat;
+      document.querySelectorAll("#category-pills .filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderSuppliers();
+    }
+
+    function setRegionFilter(reg) {
+      activeReg = reg;
+      document.querySelectorAll("#region-pills .filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.reg === reg);
+      });
+      renderSuppliers();
+    }
+
+    function resetDirectoryFilters() {
+      const searchEl = document.getElementById("supplier-search");
+      if (searchEl) searchEl.value = "";
+      activeCat = "all";
+      activeReg = "all";
+      document.querySelectorAll("#category-pills .filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === "all");
+      });
+      document.querySelectorAll("#region-pills .filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.reg === "all");
+      });
+      renderSuppliers();
+    }
+
+    function jumpToFilter(cat, reg) {
+      setCategoryFilter(cat);
+      setRegionFilter(reg);
+      const sec = document.getElementById("fornecedores");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    /* ------------------------------------------------------------------------
+       3. SIMULADOR FINANCEIRO — DROP 01 SGL (COM PERSISTÊNCIA LOCALSTORAGE)
+       ------------------------------------------------------------------------ */
+    const SIM_STORAGE_KEY = "sgl_drop01_sim_v1";
+
+    const SIM_PRESETS = {
+      piloto: {
+        qty: 12,
+        blank: 29.90,
+        print: 8.50,
+        tag: 0.70,
+        pack: 1.15,
+        freight: 20,
+        price: 109.90
+      },
+      padrao: {
+        qty: 20,
+        blank: 31.90,
+        print: 9.50,
+        tag: 0.75,
+        pack: 2.35,
+        freight: 45,
+        price: 119.90
+      },
+      heavy: {
+        qty: 30,
+        blank: 38.90,
+        print: 11.50,
+        tag: 0.85,
+        pack: 2.50,
+        freight: 60,
+        price: 149.90
+      }
+    };
+
+    const SIM_FIELDS = ["qty", "blank", "print", "tag", "pack", "freight", "price"];
+
+    function formatCurrency(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function loadSimulatorState() {
+      try {
+        const raw = localStorage.getItem(SIM_STORAGE_KEY);
+        if (!raw) return { ...SIM_PRESETS.padrao };
+        const parsed = JSON.parse(raw);
+        const clean = { ...SIM_PRESETS.padrao };
+        SIM_FIELDS.forEach(k => {
+          const val = parseFloat(parsed[k]);
+          if (Number.isFinite(val) && val >= 0) clean[k] = val;
+        });
+        if (clean.qty < 1) clean.qty = 1;
+        return clean;
+      } catch (e) {
+        return { ...SIM_PRESETS.padrao };
+      }
+    }
+
+    function saveSimulatorState(state) {
+      try {
+        localStorage.setItem(SIM_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        /* fallback silencioso em modo privado restrito */
+      }
+    }
+
+    function writeSimInputs(state) {
+      SIM_FIELDS.forEach(key => {
+        const numEl = document.getElementById(`sim-${key}-num`);
+        const rangeEl = document.getElementById(`sim-${key}-range`);
+        const formatted = key === "qty" || key === "freight"
+          ? Math.round(state[key]).toString()
+          : Number(state[key]).toFixed(2);
+        if (numEl) numEl.value = formatted;
+        if (rangeEl) rangeEl.value = state[key];
+      });
+    }
+
+    function readSimInputs() {
+      const getVal = (key, fallback) => {
+        const el = document.getElementById(`sim-${key}-num`);
+        const v = el ? parseFloat(el.value) : NaN;
+        return Number.isFinite(v) && v >= 0 ? v : fallback;
+      };
+      const qty = Math.max(1, Math.round(getVal("qty", 20)));
+      return {
+        qty,
+        blank: getVal("blank", 31.90),
+        print: getVal("print", 9.50),
+        tag: getVal("tag", 0.75),
+        pack: getVal("pack", 2.35),
+        freight: getVal("freight", 45),
+        price: getVal("price", 119.90)
+      };
+    }
+
+    function calculateAndRenderSim() {
+      const s = readSimInputs();
+      saveSimulatorState(s);
+
+      const freightPerUnit = s.freight / s.qty;
+      const variableUnitCost = s.blank + s.print + s.tag + s.pack;
+      const unitTotalCost = variableUnitCost + freightPerUnit;
+      const totalInvestment = unitTotalCost * s.qty;
+      const grossRevenue = s.price * s.qty;
+      const unitNetProfit = s.price - unitTotalCost;
+      const totalNetProfit = grossRevenue - totalInvestment;
+      const marginPct = s.price > 0 ? (unitNetProfit / s.price) * 100 : 0;
+      const markup = unitTotalCost > 0 ? (s.price / unitTotalCost) : 0;
+      const breakEvenUnits = s.price > 0 ? Math.ceil(totalInvestment / s.price) : 0;
+
+      document.getElementById("out-qty-badge").textContent = `${s.qty} ${s.qty === 1 ? "camiseta" : "camisetas"}`;
+      document.getElementById("out-unit-cost").textContent = formatCurrency(unitTotalCost);
+      document.getElementById("out-freight-unit").textContent = `Inclui ${formatCurrency(freightPerUnit)}/un. logística`;
+      document.getElementById("out-total-invest").textContent = formatCurrency(totalInvestment);
+
+      const unitProfitEl = document.getElementById("out-unit-profit");
+      unitProfitEl.textContent = formatCurrency(unitNetProfit);
+      unitProfitEl.className = `sim-m-val ${unitNetProfit >= 0 ? "sim-m-val--positive" : "sim-m-val--negative"}`;
+
+      document.getElementById("out-markup").textContent = `Markup: ${markup.toFixed(2).replace(".", ",")}× sobre custo`;
+      document.getElementById("out-margin-pct").textContent = `${marginPct.toFixed(1).replace(".", ",")}%`;
+
+      const marginStatusEl = document.getElementById("out-margin-status");
+      if (marginPct >= 55) {
+        marginStatusEl.textContent = "Saudável (financia escala)";
+      } else if (marginPct >= 35) {
+        marginStatusEl.textContent = "Moderada (atenção a taxas/frete)";
+      } else if (marginPct > 0) {
+        marginStatusEl.textContent = "Apertada (rever preço ou custo)";
+      } else {
+        marginStatusEl.textContent = "Operação no prejuízo";
+      }
+
+      document.getElementById("out-gross-rev").textContent = formatCurrency(grossRevenue);
+      const totalProfitEl = document.getElementById("out-total-profit");
+      totalProfitEl.textContent = formatCurrency(totalNetProfit);
+      totalProfitEl.className = `sim-m-val ${totalNetProfit >= 0 ? "sim-m-val--positive" : "sim-m-val--negative"}`;
+
+      // Sincroniza KPI do cabeçalho executivo
+      const kpiInvest = document.getElementById("kpi-sim-invest");
+      const kpiNote = document.getElementById("kpi-sim-note");
+      if (kpiInvest) kpiInvest.textContent = formatCurrency(totalInvestment);
+      if (kpiNote) kpiNote.textContent = `Simulação ativa: ${s.qty} peças`;
+
+      // Barra de Composição de Custo
+      const safeTotal = unitTotalCost > 0 ? unitTotalCost : 1;
+      const pBlank = (s.blank / safeTotal) * 100;
+      const pPrint = (s.print / safeTotal) * 100;
+      const pPack  = ((s.tag + s.pack) / safeTotal) * 100;
+      const pLog   = (freightPerUnit / safeTotal) * 100;
+
+      document.getElementById("bar-blank").style.width = `${pBlank.toFixed(1)}%`;
+      document.getElementById("bar-print").style.width = `${pPrint.toFixed(1)}%`;
+      document.getElementById("bar-pack").style.width  = `${pPack.toFixed(1)}%`;
+      document.getElementById("bar-log").style.width   = `${pLog.toFixed(1)}%`;
+
+      document.getElementById("leg-blank").textContent = `${Math.round(pBlank)}%`;
+      document.getElementById("leg-print").textContent = `${Math.round(pPrint)}%`;
+      document.getElementById("leg-pack").textContent  = `${Math.round(pPack)}%`;
+      document.getElementById("leg-log").textContent   = `${Math.round(pLog)}%`;
+
+      // Ponto de Equilíbrio
+      const beEl = document.getElementById("out-breakeven");
+      const beNoteEl = document.getElementById("out-breakeven-note");
+      if (s.price <= 0 || breakEvenUnits > s.qty) {
+        beEl.textContent = "Não atingido no lote";
+        beNoteEl.textContent = "Atenção: o preço de venda atual está abaixo do custo unitário total. Ajuste o preço sugerido ou reduza custos de insumo.";
+      } else {
+        const bePct = Math.round((breakEvenUnits / s.qty) * 100);
+        const freeUnits = s.qty - breakEvenUnits;
+        beEl.textContent = `${breakEvenUnits} ${breakEvenUnits === 1 ? "unidade" : "unidades"}`;
+        beNoteEl.textContent = `Vendendo ${breakEvenUnits} de ${s.qty} camisetas (${bePct}% do lote), você recupera 100% do investimento de ${formatCurrency(totalInvestment)}. As ${freeUnits} peças seguintes geram caixa líquido para o Drop 02.`;
+      }
+    }
+
+    function applySimPreset(presetName) {
+      const preset = SIM_PRESETS[presetName] || SIM_PRESETS.padrao;
+      writeSimInputs(preset);
+      calculateAndRenderSim();
+    }
+
+    function bindSimulatorEvents() {
+      SIM_FIELDS.forEach(key => {
+        const numEl = document.getElementById(`sim-${key}-num`);
+        const rangeEl = document.getElementById(`sim-${key}-range`);
+
+        if (rangeEl && numEl) {
+          rangeEl.addEventListener("input", () => {
+            numEl.value = key === "qty" || key === "freight"
+              ? Math.round(parseFloat(rangeEl.value)).toString()
+              : parseFloat(rangeEl.value).toFixed(2);
+            calculateAndRenderSim();
+          });
+
+          numEl.addEventListener("input", () => {
+            const val = parseFloat(numEl.value);
+            if (Number.isFinite(val)) {
+              rangeEl.value = val;
+              calculateAndRenderSim();
+            }
+          });
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       4. CHECKLIST OPERACIONAL DE CAMPO (DA AMOSTRA À 1ª ENTREGA)
+       ------------------------------------------------------------------------ */
+    const CL_STORAGE_KEY = "sgl_drop01_checklist_v2";
+
+    const CHECKLIST_PHASES = [
+      {
+        id: "fase1",
+        title: "Fase 01 — Pré-Campo & Arquivos Técnicos (Base Grajaú)",
+        items: [
+          { id: "f1_1", text: "Exportar artes finais da SGL em PNG 300 DPI (fundo 100% transparente, sem pixels semitransparentes nas bordas) montadas na largura útil de 57cm do DTF." },
+          { id: "f1_2", text: "Preencher os espaços livres do metro de DTF com 25+ etiquetas internas de gola SGL (Logo + P/M/G/GG + 100% Algodão + símbolos de lavagem)." },
+          { id: "f1_3", text: "Definir grade cirúrgica de baixo risco em no máximo 2 cores base (Preto e Off-White), concentrando 70% do volume nos tamanhos M e G." },
+          { id: "f1_4", text: "Confirmar estoque e horário via WhatsApp com os fornecedores-alvo antes de sair do Grajaú e levar fita métrica + 1 camiseta de referência na mochila." }
+        ]
+      },
+      {
+        id: "fase2",
+        title: "Fase 02 — Compra de Amostra & Inspeção de Malha (Blanks)",
+        items: [
+          { id: "f2_1", text: "Validar se a malha é genuinamente 100% Algodão Fio 30.1 Penteado (ou 26.1 Heavyweight): verificar toque liso sem pelugem curta e opacidade contra a luz." },
+          { id: "f2_2", text: "Inspecionar gola em ribana canelada firme (mínimo 2,2 a 2,8 cm), reforço ombro a ombro e ausência de etiqueta de fábrica difícil de remover." },
+          { id: "f2_3", text: "Lavar 1 peça-amostra piloto para medir taxa real de encolhimento e torção lateral antes de prensar o lote comercial inteiro." },
+          { id: "f2_4", text: "Anotar código exato da cor/modelagem e contato do vendedor para garantir repetibilidade idêntica na reposição via motoboy." }
+        ]
+      },
+      {
+        id: "fase3",
+        title: "Fase 03 — Estamparia & Aplicação de Etiqueta de Gola",
+        items: [
+          { id: "f3_1", text: "Aprovar na 1ª peça o gabarito de altura da estampa frontal (padrão executivo: 3 a 4 dedos abaixo da costura da ribana da gola, centralizado)." },
+          { id: "f3_2", text: "Prensar a etiqueta interna SGL no avesso da gola (centralizada a ~2 cm da costura) com proteção de folha Teflon para não dar brilho no algodão preto." },
+          { id: "f3_3", text: "Fazer a 2ª batida de fixação (5 segundos após retirar o filme DTF) garantindo fusão da tinta na trama do algodão e toque mais macio." },
+          { id: "f3_4", text: "Inspecionar 100% das peças prensadas à luz natural verificando alinhamento, ausência de manchas de prensa e fixação das extremidades finas." }
+        ]
+      },
+      {
+        id: "fase4",
+        title: "Fase 04 — Acabamento, Hang Tag & Embalagem SGL",
+        items: [
+          { id: "f4_1", text: "Cortar eventuais pontas de linha internas (arremate de revisão) e vaporizar/passar pelo avesso sem encostar ferro quente direto sobre a estampa." },
+          { id: "f4_2", text: "Fixar a hang tag SGL (Couché 300g fosco ou Kraft) usando cordão-lacre preto passado na etiqueta lateral ou costura interna — sem furar a malha." },
+          { id: "f4_3", text: "Dobrar todas as camisetas com molde de papelão padronizado (~26×35cm) para que fiquem simétricas dentro do Saco Zip Lock Fosco 30×40cm." },
+          { id: "f4_4", text: "Armazenar o lote no Grajaú separado por tamanho (P, M, G, GG) em caixa plástica ou prateleira seca, longe de umidade e luz solar direta." }
+        ]
+      },
+      {
+        id: "fase5",
+        title: "Fase 05 — Despacho & Primeira Entrega ao Cliente",
+        wide: true,
+        items: [
+          { id: "f5_1", text: "Cotar e emitir a etiqueta com desconto no Melhor Envio (Correios Sedex/Mini Envios ou Jadlog) anexando a Declaração de Conteúdo assinada." },
+          { id: "f5_2", text: "Inserir a camiseta já no Zip Lock dentro do Envelope Coextrusado de Segurança, retirar o ar excedente e lacrar a fita hot-melt inviolável." },
+          { id: "f5_3", text: "Postar na AGF Parque Brasil (Belmira Marin), AGF Cidade Dutra ou Ponto Parceiro ZS / Jadlog Vila Socorro e arquivar o comprovante de coleta." },
+          { id: "f5_4", text: "Enviar mensagem pós-venda limpa ao cliente com código de rastreio + recomendação técnica (lavar do avesso e secar à sombra) para máxima retenção." }
+        ]
+      }
+    ];
+
+    let showOnlyPending = false;
+
+    function loadChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem(CL_STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem(CL_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        /* fallback silencioso */
+      }
+    }
+
+    function toggleChecklistItem(itemId) {
+      const state = loadChecklistState();
+      state[itemId] = !state[itemId];
+      saveChecklistState(state);
+      renderChecklist();
+    }
+
+    function toggleChecklistFilter() {
+      showOnlyPending = !showOnlyPending;
+      const btn = document.getElementById("btn-toggle-pending");
+      if (btn) {
+        btn.textContent = showOnlyPending ? "Mostrar todas as etapas" : "Mostrar apenas pendentes";
+      }
+      renderChecklist();
+    }
+
+    function resetChecklistState() {
+      saveChecklistState({});
+      showOnlyPending = false;
+      const btn = document.getElementById("btn-toggle-pending");
+      if (btn) btn.textContent = "Mostrar apenas pendentes";
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const state = loadChecklistState();
+      const gridEl = document.getElementById("checklist-grid");
+
+      let totalItems = 0;
+      let doneItems = 0;
+
+      CHECKLIST_PHASES.forEach(phase => {
+        phase.items.forEach(item => {
+          totalItems += 1;
+          if (state[item.id]) doneItems += 1;
+        });
+      });
+
+      const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+
+      const lblEl = document.getElementById("cl-progress-label");
+      const pctEl = document.getElementById("cl-progress-pct");
+      const fillEl = document.getElementById("cl-bar-fill");
+      const headerChipEl = document.getElementById("header-cl-progress");
+
+      if (lblEl) lblEl.textContent = `${doneItems} de ${totalItems} etapas concluídas`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (headerChipEl) headerChipEl.textContent = `${doneItems}/${totalItems}`;
+
+      gridEl.innerHTML = CHECKLIST_PHASES.map(phase => {
+        const phaseDone = phase.items.filter(i => !!state[i.id]).length;
+        const visibleItems = showOnlyPending
+          ? phase.items.filter(i => !state[i.id])
+          : phase.items;
+
+        const itemsHtml = visibleItems.length > 0
+          ? visibleItems.map(item => {
+              const checked = !!state[item.id];
+              return `
+                <label class="cl-item ${checked ? "done" : ""}" for="chk-${item.id}">
+                  <input type="checkbox" id="chk-${item.id}" ${checked ? "checked" : ""} onchange="toggleChecklistItem('${item.id}')" />
+                  <span class="cl-item-text">${escapeHtml(item.text)}</span>
+                </label>
+              `;
+            }).join("")
+          : `<div style="font-size: 12.5px; color: var(--sgl-ok); font-weight: 600; padding: 6px 2px;">Fase 100% concluída.</div>`;
+
+        return `
+          <div class="cl-phase-card ${phase.wide ? "cl-phase-card--wide" : ""}">
+            <div class="cl-phase-head">
+              <h3 class="cl-phase-title">${escapeHtml(phase.title)}</h3>
+              <span class="cl-phase-count">${phaseDone}/${phase.items.length}</span>
+            </div>
+            <div class="cl-items">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ------------------------------------------------------------------------
+       5. SCROLL-SPY DE NAVEGAÇÃO & INICIALIZAÇÃO
+       ------------------------------------------------------------------------ */
+    function initScrollSpy() {
+      const sections = document.querySelectorAll(".report-section");
+      const navLinks = document.querySelectorAll(".nav-link[data-section]");
+      if (!("IntersectionObserver" in window)) return;
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach(link => {
+              link.classList.toggle("active", link.dataset.section === id);
+            });
+          }
+        });
+      }, { rootMargin: "-22% 0px -65% 0px", threshold: 0 });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Diretório de Fornecedores
+      updateCategoryCounts();
+      renderSuppliers();
+
+      document.querySelectorAll("#category-pills .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => setCategoryFilter(btn.dataset.cat));
+      });
+      document.querySelectorAll("#region-pills .filter-pill").forEach(btn => {
+        btn.addEventListener("click", () => setRegionFilter(btn.dataset.reg));
+      });
+
+      const searchInput = document.getElementById("supplier-search");
+      if (searchInput) searchInput.addEventListener("input", renderSuppliers);
+
+      const sortSelect = document.getElementById("supplier-sort");
+      if (sortSelect) sortSelect.addEventListener("change", renderSuppliers);
+
+      // 2. Simulador Financeiro
+      const savedSim = loadSimulatorState();
+      writeSimInputs(savedSim);
+      bindSimulatorEvents();
+      calculateAndRenderSim();
+
+      // 3. Checklist Operacional
+      renderChecklist();
+
+      // 4. Navegação Ativa
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>
